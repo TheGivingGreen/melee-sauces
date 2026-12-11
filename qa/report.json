@@ -25,39 +25,28 @@
         "r": 1442
       },
       {
-        "text": "SAUCE TWO",
-        "size": "328.3",
-        "track": "-0.035em",
-        "l": -4,
-        "r": 1436
+        "text": "2",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -3,
+        "r": 1437
       },
       {
-        "text": "SAUCE THREE",
-        "size": "277.5",
-        "track": "-0.035em",
-        "l": -8,
-        "r": 1432
+        "text": "3",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 1,
+        "r": 1441
       },
       {
-        "text": "SAUCE FOUR",
-        "size": "296.2",
-        "track": "-0.035em",
-        "l": -7,
-        "r": 1433
+        "text": "4",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 0,
+        "r": 1440
       }
     ],
-    "collisions": [
-      "sauce 2 piece 1 x word (12% of piece)",
-      "sauce 2 piece 2 x word (58% of piece)",
-      "sauce 2 piece 3 x word (64% of piece)",
-      "sauce 2 piece 4 x word (68% of piece)",
-      "sauce 3 piece 2 x word (27% of piece)",
-      "sauce 3 piece 3 x word (42% of piece)",
-      "sauce 3 piece 4 x word (57% of piece)",
-      "sauce 4 piece 2 x word (16% of piece)",
-      "sauce 4 piece 3 x word (88% of piece)",
-      "sauce 4 piece 4 x word (100% of piece)"
-    ],
+    "collisions": [],
     "fontsOk": true,
     "loading": false,
     "errors": [],
@@ -69,8 +58,8 @@
     "tabsAccount": false,
     "offscreen": [],
     "tabsOff": false,
-    "tabGap": "10px",
-    "tabSize": "12.1268px",
+    "tabGap": "14.8646px",
+    "tabSize": "15px",
     "u": "0.6094",
     "bottle": {
       "x": "556.0",
@@ -89,32 +78,28 @@
         "r": 635
       },
       {
-        "text": "SAUCE TWO",
-        "size": "138.1",
-        "track": "-0.035em",
+        "text": "2",
+        "size": "445.0",
+        "track": "0.005em",
         "l": -245,
+        "r": 632
+      },
+      {
+        "text": "3",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -243,
+        "r": 634
+      },
+      {
+        "text": "4",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -244,
         "r": 633
-      },
-      {
-        "text": "SAUCE THREE",
-        "size": "116.7",
-        "track": "-0.035em",
-        "l": -246,
-        "r": 632
-      },
-      {
-        "text": "SAUCE FOUR",
-        "size": "124.6",
-        "track": "-0.035em",
-        "l": -245,
-        "r": 632
       }
     ],
-    "collisions": [
-      "sauce 2 piece 2 x word (1% of piece)",
-      "sauce 2 piece 3 x word (4% of piece)",
-      "sauce 4 piece 3 x word (1% of piece)"
-    ],
+    "collisions": [],
     "fontsOk": true,
     "loading": false,
     "errors": [],
@@ -127,7 +112,7 @@
     "offscreen": [],
     "tabsOff": false,
     "tabGap": "10px",
-    "tabSize": "11.044px",
+    "tabSize": "14.281px",
     "u": "0.5625",
     "bottle": {
       "x": "556.0",
@@ -146,32 +131,28 @@
         "r": 586
       },
       {
-        "text": "SAUCE TWO",
-        "size": "138.1",
-        "track": "-0.035em",
-        "l": -226,
-        "r": 584
-      },
-      {
-        "text": "SAUCE THREE",
-        "size": "116.7",
-        "track": "-0.035em",
+        "text": "2",
+        "size": "445.0",
+        "track": "0.005em",
         "l": -227,
         "r": 583
       },
       {
-        "text": "SAUCE FOUR",
-        "size": "124.6",
-        "track": "-0.035em",
-        "l": -227,
-        "r": 583
+        "text": "3",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -225,
+        "r": 585
+      },
+      {
+        "text": "4",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -225,
+        "r": 585
       }
     ],
-    "collisions": [
-      "sauce 2 piece 2 x word (1% of piece)",
-      "sauce 2 piece 3 x word (4% of piece)",
-      "sauce 4 piece 3 x word (1% of piece)"
-    ],
+    "collisions": [],
     "fontsOk": true,
     "loading": false,
     "errors": [],
@@ -203,39 +184,28 @@
         "r": 735
       },
       {
-        "text": "SAUCE TWO",
-        "size": "328.3",
-        "track": "-0.035em",
-        "l": 108,
-        "r": 732
+        "text": "2",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 109,
+        "r": 733
       },
       {
-        "text": "SAUCE THREE",
-        "size": "277.5",
-        "track": "-0.035em",
-        "l": 107,
-        "r": 731
+        "text": "3",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 110,
+        "r": 734
       },
       {
-        "text": "SAUCE FOUR",
-        "size": "296.2",
-        "track": "-0.035em",
-        "l": 107,
-        "r": 731
+        "text": "4",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 110,
+        "r": 734
       }
     ],
-    "collisions": [
-      "sauce 2 piece 1 x word (12% of piece)",
-      "sauce 2 piece 2 x word (58% of piece)",
-      "sauce 2 piece 3 x word (64% of piece)",
-      "sauce 2 piece 4 x word (68% of piece)",
-      "sauce 3 piece 2 x word (27% of piece)",
-      "sauce 3 piece 3 x word (42% of piece)",
-      "sauce 3 piece 4 x word (57% of piece)",
-      "sauce 4 piece 2 x word (16% of piece)",
-      "sauce 4 piece 3 x word (88% of piece)",
-      "sauce 4 piece 4 x word (100% of piece)"
-    ],
+    "collisions": [],
     "fontsOk": true,
     "loading": false,
     "errors": [],
