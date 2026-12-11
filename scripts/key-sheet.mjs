@@ -11,6 +11,8 @@ for (let p = 0; p < N; p++) {
   let r = data[p*3], g = data[p*3+1], b = data[p*3+2];
   const d = b - Math.max(r, g);
   let a = d <= LO ? 1 : d >= HI ? 0 : 1 - (d - LO) / (HI - LO);
+  // shadowed key in tight gaps (dark navy): judge by blue ratio as well as blue excess
+  if (b > 50) { const k = d / b; const a2 = k <= 0.3 ? 1 : k >= 0.6 ? 0 : 1 - (k - 0.3) / 0.3; a = Math.min(a, a2); }
   // despill: strip the blue cast the key leaves behind on rims and through glass
   if (b > Math.max(r, g)) b = Math.max(r, g) + Math.max(0, Math.min(b - Math.max(r, g), 12));
   if (a > 0 && a < 1) { // un-mix partial pixels from the key colour (0,0,255)
@@ -49,6 +51,7 @@ for (let p = 0; p < N; p++) {
   if (d <= 4) {                                                            // kill blue/purple spill on rims
     const r = rgba[p*4], g = rgba[p*4+1];
     rgba[p*4+2] = Math.min(rgba[p*4+2], Math.max(g, (r + g) >> 1));
+    if (d <= 2) rgba[p*4+2] = Math.min(rgba[p*4+2], Math.max(r, Math.round(g * 0.8)));
   }
   if (d === 1) rgba[p*4+3] = Math.round(rgba[p*4+3] * 0.8);
 }
