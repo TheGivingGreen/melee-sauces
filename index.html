@@ -185,14 +185,14 @@ const SAUCES = [
     ],
   },
   {
-    name: 'SAUCE 2', word: '2', color: '#B3202E',            // PLACEHOLDER name + word, stand-in colour
+    name: 'SAUCE 2', word: '02', color: '#B3202E',            // PLACEHOLDER name + word, stand-in colour
     sheet: 'assets/sheet-2.webp',
     label: [370, 449, 283, 359],                   // measured cream label, sheet px
     items: ['red chili peppers', 'lime halves', 'cilantro sprigs'],
     boxes: [[323, 140, 379, 763], [1210, 308, 652, 431], [216, 1349, 592, 406], [1254, 1354, 569, 396]],
     bottle: { cx: 705, y: 135, h: 595 },
     pieces: [
-      [2, 376, 170, 144, -150, true, 'ingredient'],
+      [2, 333, 170, 144, -150, true, 'ingredient'],  // x 376 -> 333: clears the 02
       [3, 960, 228, 152, 0, false, 'ingredient'],
       [1, 303, 460, 168, 0, false, 'ingredient'],
       [2, 1187, 462, 148, -25, false, 'ingredient'],
@@ -202,35 +202,35 @@ const SAUCES = [
     ],
   },
   {
-    name: 'SAUCE 3', word: '3', color: '#3E5A2E',            // PLACEHOLDER name + word, stand-in colour
+    name: 'SAUCE 3', word: '03', color: '#3E5A2E',            // PLACEHOLDER name + word, stand-in colour
     sheet: 'assets/sheet-3.webp',
     label: [372, 443, 279, 355],                   // measured cream label, sheet px
     items: ['green jalapenos', 'garlic cloves', 'lime halves'],
     boxes: [[325, 138, 374, 754], [1150, 293, 772, 439], [175, 1334, 665, 406], [1221, 1346, 627, 410]],
     bottle: { cx: 705, y: 135, h: 595 },
     pieces: [
-      [1, 387, 147, 123, 0, false, 'ingredient'],
+      [1, 359, 147, 123, 0, false, 'ingredient'],    // x 387 -> 359: clears the 03
       [2, 970, 223, 136, -10, true, 'ingredient'],
       [3, 298, 483, 132, 15, false, 'ingredient'],
       [2, 1245, 462, 150, 20, false, 'ingredient'],
-      [3, 950, 582, 130, -12, false, 'ingredient'],
+      [3, 958, 582, 130, -12, false, 'ingredient'],  // x 950 -> 958: clears the 03
       [3, 0, 585, 235, 0, false, 'corner'],
       [1, 1280, 110, 190, 0, false, 'corner'],      // y 30 -> 110: clears the nav
     ],
   },
   {
-    name: 'SAUCE 4', word: '4', color: '#5A2340',            // PLACEHOLDER name + word, stand-in colour
+    name: 'SAUCE 4', word: '04', color: '#5A2340',            // PLACEHOLDER name + word, stand-in colour
     sheet: 'assets/sheet-4.webp',
     label: [371, 444, 279, 356],                   // measured cream label, sheet px
     items: ['habanero peppers', 'mango slices', 'red onion rings'],
     boxes: [[324, 139, 375, 754], [1209, 314, 654, 397], [177, 1379, 669, 334], [1240, 1405, 592, 283]],
     bottle: { cx: 705, y: 135, h: 595 },
     pieces: [
-      [1, 372, 142, 128, 0, false, 'ingredient'],
-      [2, 955, 225, 117, 20, false, 'ingredient'],
+      [1, 347, 142, 128, 0, false, 'ingredient'],    // x 372 -> 347: clears the 04
+      [2, 964, 225, 117, 20, false, 'ingredient'],   // x 955 -> 964: clears the 04
       [3, 290, 455, 140, -10, false, 'ingredient'],
       [3, 1250, 432, 135, 15, false, 'ingredient'],
-      [2, 962, 558, 146, -15, false, 'ingredient'],
+      [2, 967, 558, 146, -15, false, 'ingredient'],  // x 962 -> 967: clears the 04
       [1, -10, 555, 245, 0, false, 'corner'],
       [1, 1285, 115, 200, 20, false, 'corner'],     // y 35 -> 115: clears the nav
     ],

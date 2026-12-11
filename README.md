@@ -72,6 +72,12 @@ Bottles render about 296 design px wide × 595 tall (w = 595 × bw / bh), centre
 | 1 | Garlic, top-left | x 383 | x 355 | Cleared the O |
 | 1 | Lotus, upper right | x 960 | x 992 | Cleared the G |
 | 1 | Garlic, lower right | 968, 590 | 985, 600 | Cleared the G |
+| 2 | Lime, top-left (mirrored) | x 376 | x 333 | Cleared the 02 |
+| 3 | Jalapeños, top-left | x 387 | x 359 | Cleared the 03 |
+| 3 | Limes, lower right | x 950 | x 958 | Cleared the 03 |
+| 4 | Habaneros, top-left | x 372 | x 347 | Cleared the 04 |
+| 4 | Mango, upper right | x 955 | x 964 | Cleared the 04 |
+| 4 | Mango, lower right | x 962 | x 967 | Cleared the 04 |
 | 1–4 | Blurred top-right corner piece | y 30–40 | y 110–115 | Sat under Cart / Register |
 
 ## Contrast (white text on each backdrop)
@@ -92,11 +98,11 @@ Screenshots are in `./qa` at 1440 × 900, 390 × 844, 360 × 640 and 844 × 390 
 - **At 1440 × 900:**
   - The bottle measures design x 556, y 138, 295.9 × 595, centred at 704.
   - OG is at 445 px.
-  - The placeholder giant words 2, 3 and 4 use the same rule as OG and also render at 445 px with 0.005em tracking. The long-word rule (shrink to fit 1400 design px of ink, tracking -0.035em) is still in the code for real names that need it.
+  - The placeholder giant words 02, 03 and 04 use the same rule as OG and also render at 445 px with 0.005em tracking. The long-word rule (shrink to fit 1400 design px of ink, tracking -0.035em) is still in the code for real names that need it.
 - **At every size:** no sideways scroll, every control on screen, no console errors, and no external requests.
 - **Collision check** (in `scripts/qa.mjs`, all slides, all four sizes, including the ±7 px bob): no piece touches the logo, tabs, Cart/Register, SHOP NOW or the arrows. No Sauce 1 piece touches the OG ink box.
   - With the short placeholder words, no piece touches any word on any slide at any of the four sizes.
-  - **Known issue:** a single digit at 445 px is about 220 design px wide, narrower than the 296 px bottle. So the 2, 3 and 4 sit almost entirely hidden behind the bottle, with only a sliver showing beside the neck. OG is wider than the bottle, so it shows on both sides. A two-character placeholder (for example 02, 03, 04) or a real two-plus-letter word would lay out like OG.
+  - Like OG, the two-character words 02, 03 and 04 are wider than the bottle, so they show on both sides of it. Single digits were tried first and hid almost entirely behind the bottle.
   - This goes away with short real names, as with OG. If the final names stay long, the pieces for Sauces 2–4 will need re-laying out.
 - **Wipe timing:** 970 ms, measured at 988 ms including one frame of polling. Coverage goes 3.6% at 238 ms, 21% at 505 ms, 86% at 638 ms and 97.5% at 904 ms (slow, fast, soft).
 - **Controls:** autoplay cycles 1 → 2 → 3 → 4 → 1, pauses for 6 s after a click, then resumes. Swipe, the arrow keys, the tabs and reduced motion were all verified.
@@ -107,7 +113,7 @@ Screenshots are in `./qa` at 1440 × 900, 390 × 844, 360 × 640 and 844 × 390 
 
 Everything below is a STAND-IN or placeholder.
 
-- [ ] **Sauce names (PLACEHOLDER):** tabs SAUCE 2, SAUCE 3, SAUCE 4, giant words 2, 3, 4. Sauce 1 is final: MELEE OG SAUCE, giant word OG.
+- [ ] **Sauce names (PLACEHOLDER):** tabs SAUCE 2, SAUCE 3, SAUCE 4, giant words 02, 03, 04. Sauce 1 is final: MELEE OG SAUCE, giant word OG.
 - [ ] **Backdrop colours:** #B3202E, #3E5A2E and #5A2340 are stand-ins. #8F1522 is the Oxblood brand colour. Ozzie or his friend picks the finals.
 - [ ] **Ingredients on every sheet**, all STAND-IN:
   - Sauce 1: red chili peppers, garlic cloves, red lotus petals
@@ -122,7 +128,7 @@ Everything below is a STAND-IN or placeholder.
 ## Decisions for Ozzie
 
 1. The final names and backdrop hexes for Sauces 2–4, and their real ingredients.
-2. Giant words for Sauces 2–4. Single digits hide behind the bottle; two or more characters (like OG) show on both sides. Very long words fill the frame and sit behind the floating pieces.
+2. Giant words for Sauces 2–4. Two or more characters (like OG or 02) show on both sides of the bottle. A single character hides behind it, and very long words fill the frame and sit behind the floating pieces. If a real word is a different width, re-run the collision check (`scripts/qa.mjs`) and nudge any piece it flags.
 3. Real tab names. If the four names together run much longer than the current ones, the phone tabs will shrink to fit.
 4. Berry Juice for the giant word. This needs a web-licensed WOFF2.
 
