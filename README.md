@@ -79,9 +79,9 @@ Bottles render about 296 design px wide × 595 tall (w = 595 × bw / bh), centre
 | Sauce | Backdrop | White | Result | Chili Red lotus in the logo |
 |---|---|---|---|---|
 | MELEE OG SAUCE | #8F1522 | 9.14:1 | Passes AA and AAA | 2.07:1 |
-| SAUCE TWO | #B3202E | 6.64:1 | Passes AA, and AAA for large text | 1.50:1 |
-| SAUCE THREE | #3E5A2E | 7.76:1 | Passes AA and AAA | 1.76:1 |
-| SAUCE FOUR | #5A2340 | 12.01:1 | Passes AA and AAA | 2.72:1 |
+| SAUCE 2 (placeholder) | #B3202E | 6.64:1 | Passes AA, and AAA for large text | 1.50:1 |
+| SAUCE 3 (placeholder) | #3E5A2E | 7.76:1 | Passes AA and AAA | 1.76:1 |
+| SAUCE 4 (placeholder) | #5A2340 | 12.01:1 | Passes AA and AAA | 2.72:1 |
 
 No backdrop fails for white text. The nav logo is now fully white, so it has the same contrast as the white column. The Chili Red column applies to the two-colour `brand/logo-white.png`, which is no longer used in the slider.
 
@@ -92,21 +92,22 @@ Screenshots are in `./qa` at 1440 × 900, 390 × 844, 360 × 640 and 844 × 390 
 - **At 1440 × 900:**
   - The bottle measures design x 556, y 138, 295.9 × 595, centred at 704.
   - OG is at 445 px.
-  - The long placeholder names shrink to fit 1400 design px of ink, with tracking at -0.035em.
+  - The placeholder giant words 2, 3 and 4 use the same rule as OG and also render at 445 px with 0.005em tracking. The long-word rule (shrink to fit 1400 design px of ink, tracking -0.035em) is still in the code for real names that need it.
 - **At every size:** no sideways scroll, every control on screen, no console errors, and no external requests.
 - **Collision check** (in `scripts/qa.mjs`, all slides, all four sizes, including the ±7 px bob): no piece touches the logo, tabs, Cart/Register, SHOP NOW or the arrows. No Sauce 1 piece touches the OG ink box.
-  - The full-width **placeholder** words SAUCE TWO/THREE/FOUR are scaled to fill 1400 design px, so on desktop the brief's mid-row pieces have to sit in front of their letters. Pieces cover 12–100% of their own area on the word. On phones it's 1–4%, because the word fits the narrower view.
+  - With the short placeholder words, no piece touches any word on any slide at any of the four sizes.
+  - **Known issue:** a single digit at 445 px is about 220 design px wide, narrower than the 296 px bottle. So the 2, 3 and 4 sit almost entirely hidden behind the bottle, with only a sliver showing beside the neck. OG is wider than the bottle, so it shows on both sides. A two-character placeholder (for example 02, 03, 04) or a real two-plus-letter word would lay out like OG.
   - This goes away with short real names, as with OG. If the final names stay long, the pieces for Sauces 2–4 will need re-laying out.
 - **Wipe timing:** 970 ms, measured at 988 ms including one frame of polling. Coverage goes 3.6% at 238 ms, 21% at 505 ms, 86% at 638 ms and 97.5% at 904 ms (slow, fast, soft).
 - **Controls:** autoplay cycles 1 → 2 → 3 → 4 → 1, pauses for 6 s after a click, then resumes. Swipe, the arrow keys, the tabs and reduced motion were all verified.
-- **Tabs, phone:** the four placeholder names in Poppins don't fit one row at 15 px with a 22 px gap on 390 or 360 px screens. The script tightens the gap to 10 px and scales the tab text down to fit, to about 12 px at 390 and 11 px at 360. Shorter real names will restore the full size.
+- **Tabs, phone:** with the short placeholder tab names, the tabs are full size (15 px) at 390 px, with the gap tightened from 22 to about 15 px. At 360 px the gap is 10 px and the text 14.3 px. The script only tightens when the row wouldn't fit.
 - **Tabs, short landscape (844 × 390):** `--n` bottoms out at 0.5 px as specified, so the tabs are 10.5 px and the gap is tightened to 44 px.
 
 ## Swap before launch
 
 Everything below is a STAND-IN or placeholder.
 
-- [ ] **Sauce names:** SAUCE TWO, SAUCE THREE, SAUCE FOUR (placeholder). Their giant words are the same placeholders.
+- [ ] **Sauce names (PLACEHOLDER):** tabs SAUCE 2, SAUCE 3, SAUCE 4, giant words 2, 3, 4. Sauce 1 is final: MELEE OG SAUCE, giant word OG.
 - [ ] **Backdrop colours:** #B3202E, #3E5A2E and #5A2340 are stand-ins. #8F1522 is the Oxblood brand colour. Ozzie or his friend picks the finals.
 - [ ] **Ingredients on every sheet**, all STAND-IN:
   - Sauce 1: red chili peppers, garlic cloves, red lotus petals
@@ -121,8 +122,8 @@ Everything below is a STAND-IN or placeholder.
 ## Decisions for Ozzie
 
 1. The final names and backdrop hexes for Sauces 2–4, and their real ingredients.
-2. Short giant words for Sauces 2–4 (like OG). Long names fill the frame and sit behind the floating pieces.
-3. Shorter tab labels, if you want full-size tabs on phones. This only applies if the real names are as long as the placeholders.
+2. Giant words for Sauces 2–4. Single digits hide behind the bottle; two or more characters (like OG) show on both sides. Very long words fill the frame and sit behind the floating pieces.
+3. Real tab names. If the four names together run much longer than the current ones, the phone tabs will shrink to fit.
 4. Berry Juice for the giant word. This needs a web-licensed WOFF2.
 
 ## Scripts
@@ -136,3 +137,7 @@ All scripts are run from the project folder. `GEMINI_API_KEY` comes from the env
 | `scripts/measure-boxes.mjs` | Crop boxes, written to `assets/boxes.json` and `qa/sheet-N-boxes.png` |
 | `scripts/logo-cleanup.mjs`, `scripts/logo-white-cleanup.mjs` | Logo background and edge cleanup |
 | `PW=$(npm root -g)/playwright node scripts/qa.mjs` | QA screenshots and checks |
+
+## GitHub Pages
+
+All asset and font paths are relative (`assets/…`, `fonts/…`), and a `.nojekyll` file is included, so the page works from a Pages subpath such as `https://<user>.github.io/melee-sauces/`. Pages is not turned on yet. See the note in the last handoff.
