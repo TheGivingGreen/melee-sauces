@@ -1,0 +1,210 @@
+{
+  "desktop": {
+    "scrollX": false,
+    "logoTabs": false,
+    "tabsAccount": false,
+    "offscreen": [],
+    "tabsOff": false,
+    "tabGap": "88px",
+    "tabSize": "21px",
+    "u": "1.0000",
+    "bottle": {
+      "x": "556.0",
+      "y": "138.0",
+      "w": "295.9",
+      "h": "595.0",
+      "cx": "704.0"
+    },
+    "wordTop": "160.6",
+    "words": [
+      {
+        "text": "OG",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 2,
+        "r": 1442
+      },
+      {
+        "text": "SAUCE TWO",
+        "size": "328.3",
+        "track": "-0.035em",
+        "l": -4,
+        "r": 1436
+      },
+      {
+        "text": "SAUCE THREE",
+        "size": "277.5",
+        "track": "-0.035em",
+        "l": -8,
+        "r": 1432
+      },
+      {
+        "text": "SAUCE FOUR",
+        "size": "296.2",
+        "track": "-0.035em",
+        "l": -7,
+        "r": 1433
+      }
+    ],
+    "fontsOk": true,
+    "loading": false,
+    "errors": [],
+    "externalRequests": []
+  },
+  "phone": {
+    "scrollX": false,
+    "logoTabs": true,
+    "tabsAccount": false,
+    "offscreen": [],
+    "tabsOff": false,
+    "tabGap": "10px",
+    "tabSize": "12.1268px",
+    "u": "0.6094",
+    "bottle": {
+      "x": "556.0",
+      "y": "138.0",
+      "w": "295.9",
+      "h": "595.0",
+      "cx": "704.0"
+    },
+    "wordTop": "160.6",
+    "words": [
+      {
+        "text": "OG",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -243,
+        "r": 635
+      },
+      {
+        "text": "SAUCE TWO",
+        "size": "138.1",
+        "track": "-0.035em",
+        "l": -245,
+        "r": 633
+      },
+      {
+        "text": "SAUCE THREE",
+        "size": "116.7",
+        "track": "-0.035em",
+        "l": -246,
+        "r": 632
+      },
+      {
+        "text": "SAUCE FOUR",
+        "size": "124.6",
+        "track": "-0.035em",
+        "l": -245,
+        "r": 632
+      }
+    ],
+    "fontsOk": true,
+    "loading": false,
+    "errors": [],
+    "externalRequests": []
+  },
+  "small": {
+    "scrollX": false,
+    "logoTabs": true,
+    "tabsAccount": false,
+    "offscreen": [],
+    "tabsOff": false,
+    "tabGap": "10px",
+    "tabSize": "11.044px",
+    "u": "0.5625",
+    "bottle": {
+      "x": "556.0",
+      "y": "138.0",
+      "w": "295.9",
+      "h": "595.0",
+      "cx": "704.0"
+    },
+    "wordTop": "160.6",
+    "words": [
+      {
+        "text": "OG",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": -224,
+        "r": 586
+      },
+      {
+        "text": "SAUCE TWO",
+        "size": "138.1",
+        "track": "-0.035em",
+        "l": -226,
+        "r": 584
+      },
+      {
+        "text": "SAUCE THREE",
+        "size": "116.7",
+        "track": "-0.035em",
+        "l": -227,
+        "r": 583
+      },
+      {
+        "text": "SAUCE FOUR",
+        "size": "124.6",
+        "track": "-0.035em",
+        "l": -227,
+        "r": 583
+      }
+    ],
+    "fontsOk": true,
+    "loading": false,
+    "errors": [],
+    "externalRequests": []
+  },
+  "landscape": {
+    "scrollX": false,
+    "logoTabs": false,
+    "tabsAccount": false,
+    "offscreen": [],
+    "tabsOff": false,
+    "tabGap": "44px",
+    "tabSize": "10.5px",
+    "u": "0.4333",
+    "bottle": {
+      "x": "556.0",
+      "y": "138.0",
+      "w": "295.9",
+      "h": "595.0",
+      "cx": "704.0"
+    },
+    "wordTop": "160.6",
+    "words": [
+      {
+        "text": "OG",
+        "size": "445.0",
+        "track": "0.005em",
+        "l": 111,
+        "r": 735
+      },
+      {
+        "text": "SAUCE TWO",
+        "size": "328.3",
+        "track": "-0.035em",
+        "l": 108,
+        "r": 732
+      },
+      {
+        "text": "SAUCE THREE",
+        "size": "277.5",
+        "track": "-0.035em",
+        "l": 107,
+        "r": 731
+      },
+      {
+        "text": "SAUCE FOUR",
+        "size": "296.2",
+        "track": "-0.035em",
+        "l": 107,
+        "r": 731
+      }
+    ],
+    "fontsOk": true,
+    "loading": false,
+    "errors": [],
+    "externalRequests": []
+  }
+}

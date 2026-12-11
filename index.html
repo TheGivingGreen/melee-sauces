@@ -477,6 +477,7 @@ addEventListener('resize', () => { cancelAnimationFrame(resizeRaf); resizeRaf = 
 function reveal() {
   root.classList.remove('is-loading');
 }
+setTimeout(() => { openingAnims.forEach((a) => a.finish()); reveal(); }, 3000); // failsafe, even if fonts never settle
 document.fonts.ready.then(() => {
   layout();
   if (reduceMotion.matches) { reveal(); return; }
@@ -493,7 +494,6 @@ document.fonts.ready.then(() => {
       { delay, duration: 1000, easing: OPEN_EASE, fill: 'backwards' }));
   }
   reveal();
-  setTimeout(() => { openingAnims.forEach((a) => a.finish()); reveal(); }, 3000); // failsafe
 });
 </script>
 </body>
