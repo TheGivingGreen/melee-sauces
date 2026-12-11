@@ -65,7 +65,7 @@ Each box is the tight bounds of the connected item pixels (alpha > 24, specks un
 | Sauce 3 | [230, 112, 566, 924] | green jalapeños: [1129, 340, 815, 489] | garlic cloves: [179, 1354, 689, 469] | lime halves: [1173, 1359, 725, 475] |
 | Sauce 4 | [258, 102, 511, 828] | habanero peppers: [1186, 331, 716, 399] | mango slices: [156, 1381, 694, 338] | red onion rings: [1225, 1381, 622, 311] |
 
-Bottles render about 359–368 design px wide × 595 tall (w = 595 × bw / bh). The official flask is wider for its height than the old stand-in (296 px), so it now covers more of the giant word, centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
+Bottles render **480 design px tall** and about 290–296 wide (w = 480 × bw / bh), with the top at y 138 as in the brief. The brief's 595 px made the official flask 365 px wide, and it hid most of the giant word. At 500 px the O of OG still showed only a sliver, so 480 was used, which reads on both sides. The under-bottle floor shadow moved up to sit at the new base: [720, 593, 270, 26] instead of the brief's [720, 708, 320, 30], centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
 
 | Sauce | Piece | Brief | Now | Why |
 |---|---|---|---|---|
@@ -96,12 +96,12 @@ No backdrop fails for white text. The nav logo is now fully white, so it has the
 Screenshots are in `./qa` at 1440 × 900, 390 × 844, 360 × 640 and 844 × 390 (short landscape). Each size has every sauce plus a mid-wipe frame. Checks are in `qa/report.json`, and the script is `scripts/qa.mjs`.
 
 - **At 1440 × 900:**
-  - The bottle measures design x 556, y 138, 295.9 × 595, centred at 704.
+  - The bottle measures design x 556.7, y 138, 294.5 × 480, centred at 704.
   - OG is at 445 px.
   - The placeholder giant words 02, 03 and 04 use the same rule as OG and also render at 445 px with 0.005em tracking. The long-word rule (shrink to fit 1400 design px of ink, tracking -0.035em) is still in the code for real names that need it.
 - **At every size:** no sideways scroll, every control on screen, no console errors, and no external requests.
 - **Collision check** (in `scripts/qa.mjs`, all slides, all four sizes, including the ±7 px bob): no piece touches the logo, tabs, Cart/Register, SHOP NOW or the arrows. No Sauce 1 piece touches the OG ink box.
-  - With the short placeholder words, no piece touches any word on any slide at any of the four sizes.
+  - With the 480 px official bottle and the short placeholder words, no piece touches any word on any slide at any of the four sizes. No new nudges were needed.
   - Like OG, the two-character words 02, 03 and 04 are wider than the bottle, so they show on both sides of it. Single digits were tried first and hid almost entirely behind the bottle.
   - This goes away with short real names, as with OG. If the final names stay long, the pieces for Sauces 2–4 will need re-laying out.
 - **Wipe timing:** 970 ms, measured at 988 ms including one frame of polling. Coverage goes 3.6% at 238 ms, 21% at 505 ms, 86% at 638 ms and 97.5% at 904 ms (slow, fast, soft).
@@ -131,7 +131,6 @@ Everything below is a STAND-IN or placeholder.
 2. Giant words for Sauces 2–4. Two or more characters (like OG or 02) show on both sides of the bottle. A single character hides behind it, and very long words fill the frame and sit behind the floating pieces. If a real word is a different width, re-run the collision check (`scripts/qa.mjs`) and nudge any piece it flags.
 3. Real tab names. If the four names together run much longer than the current ones, the phone tabs will shrink to fit.
 4. Berry Juice for the giant word. This needs a web-licensed WOFF2.
-5. Bottle size versus the giant word. At the brief's 595 px height, the official flask is 365 design px wide and hides most of OG, 02, 03 and 04; only their outer edges show. Options are a shorter bottle (for example 500 px tall, about 307 wide) or keeping the brief's size.
 
 ## Scripts
 
