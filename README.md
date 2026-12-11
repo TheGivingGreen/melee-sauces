@@ -65,7 +65,7 @@ Each box is the tight bounds of the connected item pixels (alpha > 24, specks un
 | Sauce 3 | [230, 112, 566, 924] | green jalapeños: [1129, 340, 815, 489] | garlic cloves: [179, 1354, 689, 469] | lime halves: [1173, 1359, 725, 475] |
 | Sauce 4 | [258, 102, 511, 828] | habanero peppers: [1186, 331, 716, 399] | mango slices: [156, 1381, 694, 338] | red onion rings: [1225, 1381, 622, 311] |
 
-Bottles render **480 design px tall** and about 290–296 wide (w = 480 × bw / bh), with the top at y 138 as in the brief. The brief's 595 px made the official flask 365 px wide, and it hid most of the giant word. At 500 px the O of OG still showed only a sliver, so 480 was used, which reads on both sides. The under-bottle floor shadow moved up to sit at the new base: [720, 593, 270, 26] instead of the brief's [720, 708, 320, 30], centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
+Bottles render **480 design px tall** and about 290–296 wide (w = 480 × bw / bh), with the top at y 138 as in the brief, centred at x 704 for Sauce 1 and 705 for the rest. The brief's 595 px made the official flask 365 px wide, and it hid most of the giant word. At 500 px the O of OG still showed only a sliver, so 480 was used, which reads on both sides. The under-bottle floor shadow moved up to sit at the new base: [720, 593, 270, 26] instead of the brief's [720, 708, 320, 30]. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
 
 | Sauce | Piece | Brief | Now | Why |
 |---|---|---|---|---|
