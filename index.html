@@ -169,10 +169,10 @@ body {
 const SAUCES = [
   {
     name: 'MELEE OG SAUCE', word: 'OG', color: '#8F1522',   // Oxblood
-    sheet: 'assets/sheet-1.webp',                          // STAND-IN imagery
-    label: [371, 449, 282, 359],                   // measured cream label, sheet px
+    sheet: 'assets/sheet-1.webp',                          // official bottle (brand/bottle-ref.png); STAND-IN ingredients
+    label: [287, 354, 445, 516],                   // measured cream label, sheet px
     items: ['red chili peppers', 'garlic cloves', 'red lotus petals'], // STAND-IN
-    boxes: [[323, 140, 379, 762], [1202, 314, 691, 400], [225, 1328, 600, 401], [1178, 1350, 716, 371]],
+    boxes: [[254, 93, 516, 841], [1202, 291, 668, 442], [210, 1327, 619, 415], [1196, 1305, 680, 476]],
     bottle: { cx: 704, y: 138, h: 595 },
     pieces: [
       [2, 355, 178, 104, 0, false, 'ingredient'],   // x 383 -> 355: clears the O at 1.2x scale
@@ -187,9 +187,9 @@ const SAUCES = [
   {
     name: 'SAUCE 2', word: '02', color: '#B3202E',            // PLACEHOLDER name + word, stand-in colour
     sheet: 'assets/sheet-2.webp',
-    label: [370, 449, 283, 359],                   // measured cream label, sheet px
+    label: [272, 383, 492, 567],                   // measured cream label, sheet px
     items: ['red chili peppers', 'lime halves', 'cilantro sprigs'],
-    boxes: [[323, 140, 379, 763], [1210, 308, 652, 431], [216, 1349, 592, 406], [1254, 1354, 569, 396]],
+    boxes: [[235, 96, 571, 925], [1198, 282, 678, 482], [205, 1309, 613, 455], [1253, 1276, 546, 520]],
     bottle: { cx: 705, y: 135, h: 595 },
     pieces: [
       [2, 333, 170, 144, -150, true, 'ingredient'],  // x 376 -> 333: clears the 02
@@ -204,9 +204,9 @@ const SAUCES = [
   {
     name: 'SAUCE 3', word: '03', color: '#3E5A2E',            // PLACEHOLDER name + word, stand-in colour
     sheet: 'assets/sheet-3.webp',
-    label: [372, 443, 279, 355],                   // measured cream label, sheet px
+    label: [267, 399, 487, 568],                   // measured cream label, sheet px
     items: ['green jalapenos', 'garlic cloves', 'lime halves'],
-    boxes: [[325, 138, 374, 754], [1150, 293, 772, 439], [175, 1334, 665, 406], [1221, 1346, 627, 410]],
+    boxes: [[230, 112, 566, 924], [1129, 340, 815, 489], [179, 1354, 689, 469], [1173, 1359, 725, 475]],
     bottle: { cx: 705, y: 135, h: 595 },
     pieces: [
       [1, 359, 147, 123, 0, false, 'ingredient'],    // x 387 -> 359: clears the 03
@@ -221,9 +221,9 @@ const SAUCES = [
   {
     name: 'SAUCE 4', word: '04', color: '#5A2340',            // PLACEHOLDER name + word, stand-in colour
     sheet: 'assets/sheet-4.webp',
-    label: [371, 444, 279, 356],                   // measured cream label, sheet px
+    label: [291, 359, 440, 508],                   // measured cream label, sheet px
     items: ['habanero peppers', 'mango slices', 'red onion rings'],
-    boxes: [[324, 139, 375, 754], [1209, 314, 654, 397], [177, 1379, 669, 334], [1240, 1405, 592, 283]],
+    boxes: [[258, 102, 511, 828], [1186, 331, 716, 399], [156, 1381, 694, 338], [1225, 1381, 622, 311]],
     bottle: { cx: 705, y: 135, h: 595 },
     pieces: [
       [1, 347, 142, 128, 0, false, 'ingredient'],    // x 372 -> 347: clears the 04
@@ -242,7 +242,8 @@ const LOGO = { src: 'assets/logo-allwhite.webp', alt: 'Melee Sauces' }; // all-w
 
 /* Bottle label print: a separate overlay on each bottle's cream label (swap the file to change the art).
    The original oxblood logo, curved and shaded by scripts/label-logo.mjs; width is a fraction of the label. */
-const LABEL_ART = { src: 'assets/label-logo.webp', aspect: 893 / 439, width: 0.8 };
+// Off: the official bottle sheets already carry the printed label. Set src to 'assets/label-logo.webp' to re-enable.
+const LABEL_ART = { src: '', aspect: 893 / 439, width: 0.8 };
 /* Floating ingredient pieces are drawn this much larger than the brief's widths, scaled about their centres. */
 const PIECE_SCALE = 1.2;
 

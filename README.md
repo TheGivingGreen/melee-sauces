@@ -21,8 +21,8 @@ Or serve the folder, for example with `npx serve .`. Every image and font loads 
   - **Alfa Slab One** is only the text-wordmark fallback.
 - **Nav logo:** `assets/logo-allwhite.webp` on every slide. It's a fully white variant (white MELEE, lotus and tagline), made from the cleaned `brand/logo-white.png` by keeping its exact alpha shapes and setting every pixel white (`scripts/logo-allwhite.mjs`). The red lotus was dropping to 1.5:1 on Sauce Two. The logo is 25% larger than the brief: 64n on desktop and 42.5 px on phones. To make room on phones, the header is 44 px tall and the tab row moved from 52 px to 66 px.
   - `brand/logo-white.png` and `brand/logo.png` stay in `brand/` for other uses. Cleaned copies are in `assets/logo-white.*` and `assets/logo.*`.
-- **Bottle label print:** a separate overlay, `.label-print`, on each bottle's cream label. It uses `assets/label-logo.webp`, the original oxblood `brand/logo.png` with its background removed, given a slight cylindrical curve (0.55 rad wrap, 3.5% row bow) and soft edge shading by `scripts/label-logo.mjs`. It's 80% of the label width and centred, drawn with `mix-blend-mode: multiply` at 0.94 opacity so the label paper shows through. The label rectangles are measured per sheet (`scripts/measure-labels.mjs`, `assets/labels.json`, and `label` in `SAUCES`).
-  - To change the label art, replace `assets/label-logo.webp` and update `LABEL_ART.aspect`. To remove it, set `LABEL_ART.src = ''`.
+- **Bottle:** the official Melee bottle from `brand/bottle-ref.png` (the larger bottle on the left of that photo). It's a flat glass flask with a short neck, a black ribbed cap and the printed cream label (MELEE with the small dripping lotus, a large dripping lotus, SMALL BATCH SAUCES). Every sheet was regenerated with that photo as the reference, so the label is part of the bottle image.
+- **Label-print overlay: off** (`LABEL_ART.src = ''`), because the printed label on the regenerated bottles is crisp and readable. The overlay code and `assets/label-logo.webp` (the curved, shaded oxblood logo from `scripts/label-logo.mjs`) are kept. Set `LABEL_ART.src = 'assets/label-logo.webp'` to bring it back. Label rectangles are still measured per sheet (`scripts/measure-labels.mjs`, `assets/labels.json`, and `label` in `SAUCES`).
 - **Ingredient pieces** are drawn 20% larger than the brief's widths (`PIECE_SCALE = 1.2`), scaled about each piece's centre. Blur and rotation are unchanged.
 - Behaviour:
   - autoplay every 2.6 s, pausing for 6 s after any click, key or swipe
@@ -45,27 +45,27 @@ Every word is centred on the cap line at design y 403.5.
 | | |
 |---|---|
 | Model | `gemini-nano-banana-3` via `@google/genai`. The demolab skill wasn't installed, so I made the calls directly with my own retry cap. |
-| API calls | **4** (one per sheet, no retries; cap was 12) |
+| API calls | **8** in total, all succeeding first time (cap 12). Round 1 made 4 with the stand-in bottle. Round 2 made 4 with the official bottle reference, one per sheet. |
 | Output | 2048 × 2048 JPEG on a flat blue `#0000FF` key. The model returned no alpha, so the background was keyed out with `sharp`. |
-| Tokens | 4,273 input, 6,720 image output, 3,381 thinking |
-| Cost | **About $0.80–$0.90 (estimated).** Google publishes no per-image price for this model. The estimate uses Gemini 3 Pro Image rates (about $120 per 1M image-output tokens). Check the actual charge in Google AI Studio billing. |
+| Tokens | 10,103 input, 13,636 image output, 9,625 thinking (all 8 calls) |
+| Cost | **About $1.75 for all 8 calls (estimated).** Google publishes no per-image price for this model. The estimate uses Gemini 3 Pro Image rates (about $120 per 1M image-output tokens). Check the actual charge in Google AI Studio billing. |
 
-- Sheet 1 was generated from text alone. Sheets 2–4 used sheet 1's bottle as a reference image, so all four bottles match.
+- The current sheets (round 2) were each generated with `brand/bottle-ref.png` as the reference, so all four bottles match the official one. Round 1's stand-in-bottle raws are kept in `work/` as `*-a1.png`.
 - Keying (`scripts/key-sheet.mjs`): blue-excess and blue-ratio alpha, un-mixing of partial pixels, rim despill and a 1 px choke. The edges were checked zoomed on every backdrop with no visible fringe (`qa/sheet-edges-zoom.png`).
 - Raw outputs, prompts and the API log are in `work/`, which is gitignored.
 
 ### Measured crop boxes `[x, y, width, height]` in sheet px
 
-Each box is the tight alpha bounds per quadrant (alpha > 24, specks under 300 px ignored). Previews are in `qa/sheet-N-boxes.png`, and the data is in `assets/boxes.json` and the `SAUCES` array.
+Each box is the tight bounds of the connected item pixels (alpha > 24, specks under 300 px ignored), assigned to the quadrant that holds the item's centre. Sheet 3's bottle base crosses the horizontal centre line by about 12 px, and this keeps it whole. It doesn't overlap the garlic below. Previews are in `qa/sheet-N-boxes.png`, and the data is in `assets/boxes.json` and the `SAUCES` array.
 
 | Sheet | Item 0: bottle | Item 1 (top-right) | Item 2 (bottom-left) | Item 3 (bottom-right) |
 |---|---|---|---|---|
-| Sauce 1 | [323, 140, 379, 762] | red chili peppers: [1202, 314, 691, 400] | garlic cloves: [225, 1328, 600, 401] | red lotus petals: [1178, 1350, 716, 371] |
-| Sauce 2 | [323, 140, 379, 763] | red chili peppers: [1210, 308, 652, 431] | lime halves: [216, 1349, 592, 406] | cilantro sprigs: [1254, 1354, 569, 396] |
-| Sauce 3 | [325, 138, 374, 754] | green jalapeños: [1150, 293, 772, 439] | garlic cloves: [175, 1334, 665, 406] | lime halves: [1221, 1346, 627, 410] |
-| Sauce 4 | [324, 139, 375, 754] | habanero peppers: [1209, 314, 654, 397] | mango slices: [177, 1379, 669, 334] | red onion rings: [1240, 1405, 592, 283] |
+| Sauce 1 | [254, 93, 516, 841] | red chili peppers: [1202, 291, 668, 442] | garlic cloves: [210, 1327, 619, 415] | red lotus petals: [1196, 1305, 680, 476] |
+| Sauce 2 | [235, 96, 571, 925] | red chili peppers: [1198, 282, 678, 482] | lime halves: [205, 1309, 613, 455] | cilantro sprigs: [1253, 1276, 546, 520] |
+| Sauce 3 | [230, 112, 566, 924] | green jalapeños: [1129, 340, 815, 489] | garlic cloves: [179, 1354, 689, 469] | lime halves: [1173, 1359, 725, 475] |
+| Sauce 4 | [258, 102, 511, 828] | habanero peppers: [1186, 331, 716, 399] | mango slices: [156, 1381, 694, 338] | red onion rings: [1225, 1381, 622, 311] |
 
-Bottles render about 296 design px wide × 595 tall (w = 595 × bw / bh), centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
+Bottles render about 359–368 design px wide × 595 tall (w = 595 × bw / bh). The official flask is wider for its height than the old stand-in (296 px), so it now covers more of the giant word, centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
 
 | Sauce | Piece | Brief | Now | Why |
 |---|---|---|---|---|
@@ -120,8 +120,8 @@ Everything below is a STAND-IN or placeholder.
   - Sauce 2: red chili peppers, lime halves, cilantro sprigs
   - Sauce 3: green jalapeños, garlic cloves, lime halves
   - Sauce 4: habanero peppers, mango slices, red onion rings
-- [ ] **Bottle:** a generated stand-in (flat glass flask, short neck, black cap, plain cream label with no text). There are no real product photos yet. Add `brand/bottle-1.jpg` through `bottle-4.jpg`, regenerate with `--ref`, then re-run `scripts/key-sheet.mjs` and `scripts/measure-boxes.mjs` and paste the new boxes into `SAUCES`.
-- [ ] **Sauce fill colour in each bottle:** stand-in. The sheets show deep red for 1, 2 and 4 and dark green for 3. Sheet 4 was asked for orange and came back red. It was kept rather than spend a retry.
+- [x] **Bottle:** now the official Melee bottle, generated from `brand/bottle-ref.png`. Generated product images still aren't photographs. When real per-sauce photos exist, add `brand/bottle-1.jpg` through `bottle-4.jpg`, regenerate with `--ref`, then re-run `scripts/key-sheet.mjs` and `scripts/measure-boxes.mjs` and paste the new boxes into `SAUCES`.
+- [ ] **Sauce fill colour in each bottle:** stand-in. The sheets show deep red for 1, 2 and 4 and dark green for 3. Sheet 4 is deep red, kept as it was.
 - [ ] **Giant-word font:** Oswald 700. Swap to Berry Juice (Kittl) through `--font-display` once a licensed web font file exists. Then re-measure the two metrics above and update `OSWALD_700` in the script.
 - [ ] **Links:** Cart, Register, SHOP NOW and the logo all point to `#`.
 
@@ -131,6 +131,7 @@ Everything below is a STAND-IN or placeholder.
 2. Giant words for Sauces 2–4. Two or more characters (like OG or 02) show on both sides of the bottle. A single character hides behind it, and very long words fill the frame and sit behind the floating pieces. If a real word is a different width, re-run the collision check (`scripts/qa.mjs`) and nudge any piece it flags.
 3. Real tab names. If the four names together run much longer than the current ones, the phone tabs will shrink to fit.
 4. Berry Juice for the giant word. This needs a web-licensed WOFF2.
+5. Bottle size versus the giant word. At the brief's 595 px height, the official flask is 365 design px wide and hides most of OG, 02, 03 and 04; only their outer edges show. Options are a shorter bottle (for example 500 px tall, about 307 wide) or keeping the brief's size.
 
 ## Scripts
 
