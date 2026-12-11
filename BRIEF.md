@@ -57,7 +57,7 @@ Brand facts: nothing is known yet about Melee Sauces beyond its name. Never inve
 
 ### 1.1 Phase 1: generate the cutout sheets
 
-All product imagery comes from four transparent "cutout sheets", one per sauce, generated for this project. Do not use any Blendy, images.higgs.ai or cloudfront image. Each sheet is 2048 x 2048 px with transparency, laid out as an invisible 2 x 2 grid: the top-left cell holds the sauce bottle, and the other three cells hold three different ingredient pieces (Item 1 top-right, Item 2 bottom-left, Item 3 bottom-right). Each item sits fully inside its own quadrant with clear empty space around it and nothing crossing the centre lines.
+All product imagery comes from four transparent "cutout sheets", one per sauce, generated for this project. Do not use any third-party, stock or hotlinked image. Each sheet is 2048 x 2048 px with transparency, laid out as an invisible 2 x 2 grid: the top-left cell holds the sauce bottle, and the other three cells hold three different ingredient pieces (Item 1 top-right, Item 2 bottom-left, Item 3 bottom-right). Each item sits fully inside its own quadrant with clear empty space around it and nothing crossing the centre lines.
 
 1. Use the image generation helpers from the demolab nano-banana-parallax skill (https://github.com/google-gemini/demolab). Find the installed skill folder (under ~/.claude/plugins) and read its SKILL.md and scripts/layer_pipeline.mjs to see how the helpers work. The `generate` subcommand calls gemini-nano-banana-3 through @google/genai and supports `--background transparent`, `--ref <image>` (repeatable), `--ratio` and `--size`.
 2. Request a square sheet: `--ratio 1:1 --background transparent --size 2K`. If 2K is not accepted, use the closest supported size. Then use sharp to make the saved sheet exactly 2048 x 2048 with the alpha channel kept.
@@ -75,7 +75,7 @@ All product imagery comes from four transparent "cutout sheets", one per sauce, 
 
 Never slice the sheets into separate files. Every bottle and ingredient piece is a CSS background crop of its sheet.
 
-Measure each item's real bounding box yourself. Do not reuse Blendy's numbers. For each sheet, split it into its four quadrants with sharp, and for each quadrant find the alpha bounds (the tight box of pixels with alpha above a small threshold, ignoring stray specks). Convert quadrant coordinates back to sheet pixels and write them as [x, y, width, height]. Save a preview image per sheet in ./qa with the measured boxes drawn on, and check it.
+Measure each item's real bounding box yourself. Do not reuse numbers from the reference site. For each sheet, split it into its four quadrants with sharp, and for each quadrant find the alpha bounds (the tight box of pixels with alpha above a small threshold, ignoring stray specks). Convert quadrant coordinates back to sheet pixels and write them as [x, y, width, height]. Save a preview image per sheet in ./qa with the measured boxes drawn on, and check it.
 
 These are the measured item boxes inside each sheet, as [x, y, width, height] in sheet pixels (fill in after measuring):
 
@@ -315,7 +315,7 @@ With prefers-reduced-motion: reduce, the ingredient pieces stop bobbing and hold
 6. Swiping works on touch screens, and the arrows and tabs work everywhere.
 7. The phone layout at 390 x 844 and 360 x 640 shows the nav on two rows, the bottle and word centred, and SHOP NOW with both arrows at the bottom, with no sideways scroll.
 8. All images load from local ./assets WebP files, and the fonts load from local ./fonts WOFF2 files.
-9. No Blendy, higgs.ai or cloudfront assets or names appear anywhere.
+9. No third-party, stock or hotlinked assets appear anywhere; every asset is generated or supplied for this project and served locally.
 
 ## 13. Deliverables
 

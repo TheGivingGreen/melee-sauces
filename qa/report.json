@@ -46,6 +46,18 @@
         "r": 1433
       }
     ],
+    "collisions": [
+      "sauce 2 piece 1 x word (12% of piece)",
+      "sauce 2 piece 2 x word (58% of piece)",
+      "sauce 2 piece 3 x word (64% of piece)",
+      "sauce 2 piece 4 x word (68% of piece)",
+      "sauce 3 piece 2 x word (27% of piece)",
+      "sauce 3 piece 3 x word (42% of piece)",
+      "sauce 3 piece 4 x word (57% of piece)",
+      "sauce 4 piece 2 x word (16% of piece)",
+      "sauce 4 piece 3 x word (88% of piece)",
+      "sauce 4 piece 4 x word (100% of piece)"
+    ],
     "fontsOk": true,
     "loading": false,
     "errors": [],
@@ -53,7 +65,7 @@
   },
   "phone": {
     "scrollX": false,
-    "logoTabs": true,
+    "logoTabs": false,
     "tabsAccount": false,
     "offscreen": [],
     "tabsOff": false,
@@ -98,6 +110,11 @@
         "r": 632
       }
     ],
+    "collisions": [
+      "sauce 2 piece 2 x word (1% of piece)",
+      "sauce 2 piece 3 x word (4% of piece)",
+      "sauce 4 piece 3 x word (1% of piece)"
+    ],
     "fontsOk": true,
     "loading": false,
     "errors": [],
@@ -105,7 +122,7 @@
   },
   "small": {
     "scrollX": false,
-    "logoTabs": true,
+    "logoTabs": false,
     "tabsAccount": false,
     "offscreen": [],
     "tabsOff": false,
@@ -149,6 +166,11 @@
         "l": -227,
         "r": 583
       }
+    ],
+    "collisions": [
+      "sauce 2 piece 2 x word (1% of piece)",
+      "sauce 2 piece 3 x word (4% of piece)",
+      "sauce 4 piece 3 x word (1% of piece)"
     ],
     "fontsOk": true,
     "loading": false,
@@ -201,6 +223,18 @@
         "l": 107,
         "r": 731
       }
+    ],
+    "collisions": [
+      "sauce 2 piece 1 x word (12% of piece)",
+      "sauce 2 piece 2 x word (58% of piece)",
+      "sauce 2 piece 3 x word (64% of piece)",
+      "sauce 2 piece 4 x word (68% of piece)",
+      "sauce 3 piece 2 x word (27% of piece)",
+      "sauce 3 piece 3 x word (42% of piece)",
+      "sauce 3 piece 4 x word (57% of piece)",
+      "sauce 4 piece 2 x word (16% of piece)",
+      "sauce 4 piece 3 x word (88% of piece)",
+      "sauce 4 piece 4 x word (100% of piece)"
     ],
     "fontsOk": true,
     "loading": false,

@@ -19,7 +19,11 @@ Or serve the folder, for example with `npx serve .`. Every image and font loads 
   - **Oswald 700** is the giant word (`--font-display`). It's kept because the word-placement metrics depend on it.
   - **Poppins 500/600** is the nav, tabs, Cart/Register and SHOP NOW (`--font-ui`), per the brand. The brief's base text said Oswald here, and the brand fill-in overrides it.
   - **Alfa Slab One** is only the text-wordmark fallback.
-- Logo: `assets/logo-white.webp`, a cleaned copy of `brand/logo-white.png` (white MELEE with the Chili Red lotus and tagline), on every slide. `brand/logo.png` is kept for white or cream backgrounds only. Neither mark was redrawn or recoloured. The cleanup only removed background, snapped stray fringe pixels to their own shape's colour, and anti-aliased the hard edge.
+- **Nav logo:** `assets/logo-allwhite.webp` on every slide. It's a fully white variant (white MELEE, lotus and tagline), made from the cleaned `brand/logo-white.png` by keeping its exact alpha shapes and setting every pixel white (`scripts/logo-allwhite.mjs`). The red lotus was dropping to 1.5:1 on Sauce Two. The logo is 25% larger than the brief: 64n on desktop and 42.5 px on phones. To make room on phones, the header is 44 px tall and the tab row moved from 52 px to 66 px.
+  - `brand/logo-white.png` and `brand/logo.png` stay in `brand/` for other uses. Cleaned copies are in `assets/logo-white.*` and `assets/logo.*`.
+- **Bottle label print:** a separate overlay, `.label-print`, on each bottle's cream label. It uses `assets/label-logo.webp`, the original oxblood `brand/logo.png` with its background removed, given a slight cylindrical curve (0.55 rad wrap, 3.5% row bow) and soft edge shading by `scripts/label-logo.mjs`. It's 80% of the label width and centred, drawn with `mix-blend-mode: multiply` at 0.94 opacity so the label paper shows through. The label rectangles are measured per sheet (`scripts/measure-labels.mjs`, `assets/labels.json`, and `label` in `SAUCES`).
+  - To change the label art, replace `assets/label-logo.webp` and update `LABEL_ART.aspect`. To remove it, set `LABEL_ART.src = ''`.
+- **Ingredient pieces** are drawn 20% larger than the brief's widths (`PIECE_SCALE = 1.2`), scaled about each piece's centre. Blur and rotation are unchanged.
 - Behaviour:
   - autoplay every 2.6 s, pausing for 6 s after any click, key or swipe
   - tabs, arrows, ArrowLeft/ArrowRight and swipe/drag (45 px)
@@ -61,7 +65,14 @@ Each box is the tight alpha bounds per quadrant (alpha > 24, specks under 300 px
 | Sauce 3 | [325, 138, 374, 754] | green jalapeños: [1150, 293, 772, 439] | garlic cloves: [175, 1334, 665, 406] | lime halves: [1221, 1346, 627, 410] |
 | Sauce 4 | [324, 139, 375, 754] | habanero peppers: [1209, 314, 654, 397] | mango slices: [177, 1379, 669, 334] | red onion rings: [1240, 1405, 592, 283] |
 
-Bottles render about 296 design px wide × 595 tall (w = 595 × bw / bh), centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, unchanged. QA showed no overlaps that needed tuning.
+Bottles render about 296 design px wide × 595 tall (w = 595 × bw / bh), centred at x 704 for Sauce 1 and 705 for the rest. The piece positions are the brief's starting layouts, with these changes after the 1.2× scale-up:
+
+| Sauce | Piece | Brief | Now | Why |
+|---|---|---|---|---|
+| 1 | Garlic, top-left | x 383 | x 355 | Cleared the O |
+| 1 | Lotus, upper right | x 960 | x 992 | Cleared the G |
+| 1 | Garlic, lower right | 968, 590 | 985, 600 | Cleared the G |
+| 1–4 | Blurred top-right corner piece | y 30–40 | y 110–115 | Sat under Cart / Register |
 
 ## Contrast (white text on each backdrop)
 
@@ -72,7 +83,7 @@ Bottles render about 296 design px wide × 595 tall (w = 595 × bw / bh), centre
 | SAUCE THREE | #3E5A2E | 7.76:1 | Passes AA and AAA | 1.76:1 |
 | SAUCE FOUR | #5A2340 | 12.01:1 | Passes AA and AAA | 2.72:1 |
 
-No backdrop fails for white text. The Chili Red lotus and tagline inside the white logo are low-contrast on all four backdrops, and lowest on SAUCE TWO's deep chili. The white MELEE carries legibility, but keep this in mind when picking final hexes.
+No backdrop fails for white text. The nav logo is now fully white, so it has the same contrast as the white column. The Chili Red column applies to the two-colour `brand/logo-white.png`, which is no longer used in the slider.
 
 ## QA
 
@@ -83,6 +94,9 @@ Screenshots are in `./qa` at 1440 × 900, 390 × 844, 360 × 640 and 844 × 390 
   - OG is at 445 px.
   - The long placeholder names shrink to fit 1400 design px of ink, with tracking at -0.035em.
 - **At every size:** no sideways scroll, every control on screen, no console errors, and no external requests.
+- **Collision check** (in `scripts/qa.mjs`, all slides, all four sizes, including the ±7 px bob): no piece touches the logo, tabs, Cart/Register, SHOP NOW or the arrows. No Sauce 1 piece touches the OG ink box.
+  - The full-width **placeholder** words SAUCE TWO/THREE/FOUR are scaled to fill 1400 design px, so on desktop the brief's mid-row pieces have to sit in front of their letters. Pieces cover 12–100% of their own area on the word. On phones it's 1–4%, because the word fits the narrower view.
+  - This goes away with short real names, as with OG. If the final names stay long, the pieces for Sauces 2–4 will need re-laying out.
 - **Wipe timing:** 970 ms, measured at 988 ms including one frame of polling. Coverage goes 3.6% at 238 ms, 21% at 505 ms, 86% at 638 ms and 97.5% at 904 ms (slow, fast, soft).
 - **Controls:** autoplay cycles 1 → 2 → 3 → 4 → 1, pauses for 6 s after a click, then resumes. Swipe, the arrow keys, the tabs and reduced motion were all verified.
 - **Tabs, phone:** the four placeholder names in Poppins don't fit one row at 15 px with a 22 px gap on 390 or 360 px screens. The script tightens the gap to 10 px and scales the tab text down to fit, to about 12 px at 390 and 11 px at 360. Shorter real names will restore the full size.
@@ -107,7 +121,7 @@ Everything below is a STAND-IN or placeholder.
 ## Decisions for Ozzie
 
 1. The final names and backdrop hexes for Sauces 2–4, and their real ingredients.
-2. Whether the low-contrast Chili Red lotus in the white logo is acceptable on the red backdrops, or whether a one-colour white logo is wanted for the slider.
+2. Short giant words for Sauces 2–4 (like OG). Long names fill the frame and sit behind the floating pieces.
 3. Shorter tab labels, if you want full-size tabs on phones. This only applies if the real names are as long as the placeholders.
 4. Berry Juice for the giant word. This needs a web-licensed WOFF2.
 

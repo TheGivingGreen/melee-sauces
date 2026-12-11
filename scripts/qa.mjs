@@ -36,6 +36,32 @@ for (const [name, w, h] of VIEWS) {
       tabGap: getComputedStyle(document.getElementById('tabs')).columnGap, tabSize: getComputedStyle(document.getElementById('tabs')).fontSize,
       u: u.toFixed(4), bottle: { x: bottle.x.toFixed(1), y: bottle.y.toFixed(1), w: bottle.w.toFixed(1), h: bottle.h.toFixed(1), cx: (bottle.x + bottle.w / 2).toFixed(1) },
       wordTop: parseFloat(word.style.top).toFixed(1), words,
+      collisions: (() => {
+        // every piece on every slide vs the fixed UI and the word's ink box (cap band x ink width)
+        const ui = { logo: r(document.getElementById('logo')), account: r(document.querySelector('.account')), shop: r(document.getElementById('shop')),
+          prev: r(document.getElementById('prev')), next: r(document.getElementById('next')),
+          tabs: (() => { const t = [...document.querySelectorAll('#tabs button')].map(r); return { l: Math.min(...t.map((b) => b.l)), r: Math.max(...t.map((b) => b.r)), t: Math.min(...t.map((b) => b.t)), b: Math.max(...t.map((b) => b.b)) + 6 }; })() };
+        const out = [];
+        document.querySelectorAll('.slide').forEach((slide, si) => {
+          const fr = slide.querySelector('.frame').getBoundingClientRect();
+          const wd = slide.querySelector('.word'), F = parseFloat(wd.style.fontSize), track = parseFloat(wd.style.letterSpacing);
+          const ink = inkWidth(wd.textContent, F, track).ink;
+          const word = { l: fr.left + (720 - ink / 2) * u, r: fr.left + (720 + ink / 2) * u, t: fr.top + (403.5 - OSWALD_700.cap * F / 2) * u, b: fr.top + (403.5 + OSWALD_700.cap * F / 2) * u };
+          slide.querySelectorAll('.piece').forEach((pc, pi) => {
+            const b0 = r(pc); const corner = !!pc.closest('.layer-corner');
+            // bob adds +-7 design px vertically
+            const b = { l: b0.l, r: b0.r, t: b0.t - 7 * u, b: b0.b + 7 * u };
+            const vis = { l: Math.max(b.l, 0), r: Math.min(b.r, vw), t: Math.max(b.t, 0), b: Math.min(b.b, vh) };
+            if (vis.r <= vis.l || vis.b <= vis.t) return; // off screen
+            for (const [k, ub] of Object.entries(ui)) if (overlap(b, ub)) out.push(`sauce ${si + 1} piece ${pi + 1}${corner ? ' (blurred corner)' : ''} x ${k}`);
+            if (!corner && overlap(b, word)) {
+              const ox = Math.min(b.r, word.r) - Math.max(b.l, word.l), oy = Math.min(b.b, word.b) - Math.max(b.t, word.t);
+              out.push(`sauce ${si + 1} piece ${pi + 1} x word (${Math.round(100 * ox * oy / ((b.r - b.l) * (b.b - b.t)))}% of piece)`);
+            }
+          });
+        });
+        return out;
+      })(),
       fontsOk: document.fonts.check('700 100px Oswald') && document.fonts.check('500 20px Poppins'),
       loading: document.documentElement.classList.contains('is-loading'),
     };

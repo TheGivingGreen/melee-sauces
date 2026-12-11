@@ -57,6 +57,7 @@ body {
 .piece.is-mirrored { transform: scaleX(-1); }
 .piece > .crop { inset: 0; transform: rotate(var(--r)); animation: bob var(--dur) ease-in-out var(--delay) infinite alternate; }
 .layer-corner .piece { filter: blur(9px); }
+.label-print { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; mix-blend-mode: multiply; opacity: 0.94; pointer-events: none; }
 @keyframes bob {
   from { transform: translateY(-7px) rotate(calc(var(--r) - 3deg)); }
   to   { transform: translateY(7px)  rotate(calc(var(--r) + 3deg)); }
@@ -75,8 +76,8 @@ body {
   height: calc(50 * var(--n)); display: flex; align-items: center;
 }
 .logo { display: block; line-height: 1; }
-.logo img { display: block; height: calc(51 * var(--n)); width: auto; }
-.logo-text { font-family: var(--font-wordmark); font-size: calc(51 * var(--n)); letter-spacing: -0.02em; line-height: 1; }
+.logo img { display: block; height: calc(64 * var(--n)); width: auto; } /* 51n + 25% */
+.logo-text { font-family: var(--font-wordmark); font-size: calc(64 * var(--n)); letter-spacing: -0.02em; line-height: 1; }
 .tabs {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   display: flex; gap: var(--tab-gap, calc(88 * var(--n)));
@@ -110,12 +111,12 @@ body {
 /* ---------- Tablet and mobile: <= 820px wide, or taller than wide ---------- */
 @media (max-width: 820px), (max-aspect-ratio: 999/1000) {
   :root { --n: 1px; }
-  .header { left: 20px; right: 20px; top: 16px; height: 40px; }
-  .logo img { height: 34px; }
-  .logo-text { font-size: 34px; }
+  .header { left: 20px; right: 20px; top: 16px; height: 44px; }
+  .logo img { height: 42.5px; }   /* 34px + 25% */
+  .logo-text { font-size: 42.5px; }
   .account { font-size: 15px; gap: 10px; }
   .tabs {
-    position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 66px; left: 50%;  /* moved down from 52px to clear the larger logo */ transform: translateX(-50%);
     gap: var(--tab-gap, 22px); font-size: var(--tab-size, 15px);
   }
   .ui .shop { font-size: 15px; bottom: 22px; }
@@ -159,7 +160,7 @@ body {
 <script>
 /* =====================================================================
    SAUCES: the one config array. Rename, recolour or re-crop a sauce here.
-   boxes: measured item boxes in sheet px [x, y, w, h]
+   boxes: measured item boxes in sheet px [x, y, w, h]; label: the bottle's cream label in sheet px
           0 = bottle (top-left), 1 = top-right, 2 = bottom-left, 3 = bottom-right
    bottle: centre x, top y, target height (design px); width follows the box ratio
    pieces: [item, x, y, width, rotationDeg, mirrored, layer]
@@ -169,22 +170,24 @@ const SAUCES = [
   {
     name: 'MELEE OG SAUCE', word: 'OG', color: '#8F1522',   // Oxblood
     sheet: 'assets/sheet-1.webp',                          // STAND-IN imagery
+    label: [371, 449, 282, 359],                   // measured cream label, sheet px
     items: ['red chili peppers', 'garlic cloves', 'red lotus petals'], // STAND-IN
     boxes: [[323, 140, 379, 762], [1202, 314, 691, 400], [225, 1328, 600, 401], [1178, 1350, 716, 371]],
     bottle: { cx: 704, y: 138, h: 595 },
     pieces: [
-      [2, 383, 178, 104, 0, false, 'ingredient'],
-      [3, 960, 232, 118, 0, false, 'ingredient'],
+      [2, 355, 178, 104, 0, false, 'ingredient'],   // x 383 -> 355: clears the O at 1.2x scale
+      [3, 992, 232, 118, 0, false, 'ingredient'],   // x 960 -> 992: clears the G at 1.2x scale
       [1, 295, 478, 129, -8, false, 'ingredient'],
       [1, 1247, 455, 123, 15, false, 'ingredient'],
-      [2, 968, 590, 110, 30, false, 'ingredient'],
+      [2, 985, 600, 110, 30, false, 'ingredient'],  // 968,590 -> 985,600: clears the G at 1.2x scale
       [1, -15, 590, 255, 0, false, 'corner'],
-      [3, 1282, 40, 200, 0, false, 'corner'],
+      [3, 1282, 110, 200, 0, false, 'corner'],      // y 40 -> 110: clears the nav
     ],
   },
   {
     name: 'SAUCE TWO', word: 'SAUCE TWO', color: '#B3202E', // placeholder name, stand-in colour
     sheet: 'assets/sheet-2.webp',
+    label: [370, 449, 283, 359],                   // measured cream label, sheet px
     items: ['red chili peppers', 'lime halves', 'cilantro sprigs'],
     boxes: [[323, 140, 379, 763], [1210, 308, 652, 431], [216, 1349, 592, 406], [1254, 1354, 569, 396]],
     bottle: { cx: 705, y: 135, h: 595 },
@@ -195,12 +198,13 @@ const SAUCES = [
       [2, 1187, 462, 148, -25, false, 'ingredient'],
       [2, 946, 606, 150, 10, true, 'ingredient'],
       [1, -10, 575, 260, 0, false, 'corner'],
-      [3, 1285, 30, 200, 0, false, 'corner'],
+      [3, 1285, 110, 200, 0, false, 'corner'],      // y 30 -> 110: clears the nav
     ],
   },
   {
     name: 'SAUCE THREE', word: 'SAUCE THREE', color: '#3E5A2E', // placeholder name, stand-in colour
     sheet: 'assets/sheet-3.webp',
+    label: [372, 443, 279, 355],                   // measured cream label, sheet px
     items: ['green jalapenos', 'garlic cloves', 'lime halves'],
     boxes: [[325, 138, 374, 754], [1150, 293, 772, 439], [175, 1334, 665, 406], [1221, 1346, 627, 410]],
     bottle: { cx: 705, y: 135, h: 595 },
@@ -211,12 +215,13 @@ const SAUCES = [
       [2, 1245, 462, 150, 20, false, 'ingredient'],
       [3, 950, 582, 130, -12, false, 'ingredient'],
       [3, 0, 585, 235, 0, false, 'corner'],
-      [1, 1280, 30, 190, 0, false, 'corner'],
+      [1, 1280, 110, 190, 0, false, 'corner'],      // y 30 -> 110: clears the nav
     ],
   },
   {
     name: 'SAUCE FOUR', word: 'SAUCE FOUR', color: '#5A2340', // placeholder name, stand-in colour
     sheet: 'assets/sheet-4.webp',
+    label: [371, 444, 279, 356],                   // measured cream label, sheet px
     items: ['habanero peppers', 'mango slices', 'red onion rings'],
     boxes: [[324, 139, 375, 754], [1209, 314, 654, 397], [177, 1379, 669, 334], [1240, 1405, 592, 283]],
     bottle: { cx: 705, y: 135, h: 595 },
@@ -227,13 +232,19 @@ const SAUCES = [
       [3, 1250, 432, 135, 15, false, 'ingredient'],
       [2, 962, 558, 146, -15, false, 'ingredient'],
       [1, -10, 555, 245, 0, false, 'corner'],
-      [1, 1285, 35, 200, 20, false, 'corner'],
+      [1, 1285, 115, 200, 20, false, 'corner'],     // y 35 -> 115: clears the nav
     ],
   },
 ];
 
-/* Logo: white version on every slide; brand/logo.png is for white/cream backgrounds only. */
-const LOGO = { src: 'assets/logo-white.webp', alt: 'Melee Sauces' }; // set src to '' for the text wordmark
+/* Nav logo: fully white variant on every slide (brand/logo-white.png and brand/logo.png kept for other uses). */
+const LOGO = { src: 'assets/logo-allwhite.webp', alt: 'Melee Sauces' }; // all-white nav logo; set src to '' for the text wordmark
+
+/* Bottle label print: a separate overlay on each bottle's cream label (swap the file to change the art).
+   The original oxblood logo, curved and shaded by scripts/label-logo.mjs; width is a fraction of the label. */
+const LABEL_ART = { src: 'assets/label-logo.webp', aspect: 893 / 439, width: 0.8 };
+/* Floating ingredient pieces are drawn this much larger than the brief's widths, scaled about their centres. */
+const PIECE_SCALE = 1.2;
 
 /* ---------- Fixed design constants from the brief ---------- */
 const SHEET = 2048, FRAME_W = 1440, FRAME_H = 900;
@@ -289,15 +300,26 @@ const slides = SAUCES.map((sauce, i) => {
   cropBox(bottle, sauce.sheet, sauce.boxes[0], bottleW);
   bottle.style.left = sauce.bottle.cx - bottleW / 2 + 'px';
   bottle.style.top = sauce.bottle.y + 'px';
+  if (LABEL_ART.src && sauce.label) {
+    const s = bottleW / bw, [lx, ly, lw, lh] = sauce.label, [bx0, by0] = sauce.boxes[0];
+    const artW = lw * LABEL_ART.width * s, artH = artW / LABEL_ART.aspect;
+    const art = el('div', 'label-print', bottle);
+    Object.assign(art.style, {
+      left: (lx - bx0 + lw / 2) * s - artW / 2 + 'px', top: (ly - by0 + lh / 2) * s - artH / 2 + 'px',
+      width: artW + 'px', height: artH + 'px', backgroundImage: `url(${LABEL_ART.src})`,
+    });
+  }
   bottle.setAttribute('role', 'img');
   bottle.setAttribute('aria-label', `${sauce.name} bottle`);
 
-  for (const [item, x, y, w, rot, mirror, layer] of sauce.pieces) {
+  for (const [item, x, y, w0, rot, mirror, layer] of sauce.pieces) {
     const outer = el('div', 'piece' + (mirror ? ' is-mirrored' : ''), layers[layer]);
     outer.setAttribute('aria-hidden', 'true');
     const inner = el('div', 'crop', outer);
+    const [, , ibw, ibh] = sauce.boxes[item];
+    const w = w0 * PIECE_SCALE, h0 = w0 * ibh / ibw, h = w * ibh / ibw;
     cropBox(inner, sauce.sheet, sauce.boxes[item], w);
-    Object.assign(outer.style, { left: x + 'px', top: y + 'px', width: inner.style.width, height: inner.style.height });
+    Object.assign(outer.style, { left: x - (w - w0) / 2 + 'px', top: y - (h - h0) / 2 + 'px', width: inner.style.width, height: inner.style.height });
     inner.style.setProperty('--r', rot + 'deg');
     inner.style.setProperty('--dur', (3.2 + Math.random() * 1.8).toFixed(2) + 's');
     inner.style.setProperty('--delay', (-Math.random() * 4).toFixed(2) + 's');
