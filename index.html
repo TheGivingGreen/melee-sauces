@@ -173,7 +173,7 @@ const SAUCES = [
     label: [287, 354, 445, 516],                   // measured cream label, sheet px
     items: ['red chili peppers', 'garlic cloves', 'red lotus petals'], // STAND-IN
     boxes: [[254, 93, 516, 841], [1202, 291, 668, 442], [210, 1327, 619, 415], [1196, 1305, 680, 476]],
-    bottle: { cx: 704, y: 138, h: 595 },
+    bottle: { cx: 704, y: 138, h: 480 },
     pieces: [
       [2, 355, 178, 104, 0, false, 'ingredient'],   // x 383 -> 355: clears the O at 1.2x scale
       [3, 992, 232, 118, 0, false, 'ingredient'],   // x 960 -> 992: clears the G at 1.2x scale
@@ -190,7 +190,7 @@ const SAUCES = [
     label: [272, 383, 492, 567],                   // measured cream label, sheet px
     items: ['red chili peppers', 'lime halves', 'cilantro sprigs'],
     boxes: [[235, 96, 571, 925], [1198, 282, 678, 482], [205, 1309, 613, 455], [1253, 1276, 546, 520]],
-    bottle: { cx: 705, y: 135, h: 595 },
+    bottle: { cx: 705, y: 135, h: 480 },
     pieces: [
       [2, 333, 170, 144, -150, true, 'ingredient'],  // x 376 -> 333: clears the 02
       [3, 960, 228, 152, 0, false, 'ingredient'],
@@ -207,7 +207,7 @@ const SAUCES = [
     label: [267, 399, 487, 568],                   // measured cream label, sheet px
     items: ['green jalapenos', 'garlic cloves', 'lime halves'],
     boxes: [[230, 112, 566, 924], [1129, 340, 815, 489], [179, 1354, 689, 469], [1173, 1359, 725, 475]],
-    bottle: { cx: 705, y: 135, h: 595 },
+    bottle: { cx: 705, y: 135, h: 480 },
     pieces: [
       [1, 359, 147, 123, 0, false, 'ingredient'],    // x 387 -> 359: clears the 03
       [2, 970, 223, 136, -10, true, 'ingredient'],
@@ -224,7 +224,7 @@ const SAUCES = [
     label: [291, 359, 440, 508],                   // measured cream label, sheet px
     items: ['habanero peppers', 'mango slices', 'red onion rings'],
     boxes: [[258, 102, 511, 828], [1186, 331, 716, 399], [156, 1381, 694, 338], [1225, 1381, 622, 311]],
-    bottle: { cx: 705, y: 135, h: 595 },
+    bottle: { cx: 705, y: 135, h: 480 },
     pieces: [
       [1, 347, 142, 128, 0, false, 'ingredient'],    // x 372 -> 347: clears the 04
       [2, 964, 225, 117, 20, false, 'ingredient'],   // x 955 -> 964: clears the 04
@@ -251,7 +251,8 @@ const PIECE_SCALE = 1.2;
 const SHEET = 2048, FRAME_W = 1440, FRAME_H = 900;
 const WORD = { size: 445, track: 0.005, tightTrack: -0.035, trigger: 1330, target: 1400, capLine: 403.5 };
 const OSWALD_700 = { cap: 0.8125, baseline: 0.952 }; // measured in Chromium (Poppins was 0.698 / 0.85)
-const FLOOR = [[345, 650, 170, 24], [720, 708, 320, 30], [1318, 638, 160, 22], [1045, 760, 150, 22]];
+// under-bottle shadow moved up with the 480 px bottle (brief: [720, 708, 320, 30] for a 595 px bottle)
+const FLOOR = [[345, 650, 170, 24], [720, 593, 270, 26], [1318, 638, 160, 22], [1045, 760, 150, 22]];
 const LAYERS = ['word', 'shadow', 'bottle', 'ingredient', 'corner'];
 const PARALLAX = { word: 0.40, shadow: 0.30, bottle: 0.15, ingredient: 0.55, corner: 0.75 };
 const COVER = [[0, 0], [0.031, 0.006], [0.134, 0.012], [0.206, 0.023], [0.278, 0.047], [0.34, 0.07], [0.412, 0.105],
