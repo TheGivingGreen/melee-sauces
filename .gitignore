@@ -1,0 +1,10 @@
+# secrets
+.env
+.env.*
+# deps
+node_modules/
+# generation scratch: raw outputs, temporary cutouts, API logs
+work/
+*.raw.png
+*-raw.png
+*.log
