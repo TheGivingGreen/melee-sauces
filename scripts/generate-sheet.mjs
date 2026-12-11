@@ -7,12 +7,13 @@ import sharp from 'sharp';
 
 const MODEL = 'gemini-nano-banana-3';
 const KEY_HEX = '#0000FF'; // flat key colour, absent from every planned item
-const BOTTLE = 'a flat glass flask bottle with a short neck and a black cap and a plain cream label with no text or markings at all';
+// Official Melee bottle (brand/bottle-ref.png, the larger bottle on the left of that photo).
+const BOTTLE = 'exactly one official Melee sauce bottle copied from the larger bottle on the left of the reference photo: a flat rectangular glass flask with rounded shoulders, a short neck and a black ribbed screw cap, with the same cream label printed exactly as in the reference (the MELEE wordmark with the small dripping lotus, a large dripping red lotus below it, and SMALL BATCH SAUCES at the bottom), same shape, proportions, cap and label layout';
 const SHEETS = {
   1: { sauce: 'deep red', items: ['red chili peppers', 'garlic cloves', 'red lotus petals'] },
   2: { sauce: 'deep chili red', items: ['red chili peppers', 'lime halves', 'cilantro sprigs'] },
   3: { sauce: 'dark green', items: ['green jalapeno peppers', 'garlic cloves', 'lime halves'] },
-  4: { sauce: 'deep orange', items: ['habanero peppers', 'mango slices', 'red onion rings'] },
+  4: { sauce: 'deep red', items: ['habanero peppers', 'mango slices', 'red onion rings'] },
 };
 
 const args = process.argv.slice(2);
@@ -35,8 +36,10 @@ const prompt = [
   `Top-right cell: ${s.items[0]}. Bottom-left cell: ${s.items[1]}. Bottom-right cell: ${s.items[2]}.`,
   'Each cell holds exactly one item (a single piece or a small natural cluster) as a separate floating piece, centred in its cell with generous empty space around it; nothing crosses the centre lines and nothing touches the image edges.',
   `Background: one perfectly flat, uniform, pure blue ${KEY_HEX} chroma key colour everywhere, with no gradient, no texture, no shadows, no reflections and no grid lines.`,
-  'Even soft studio lighting, sharp focus, realistic. No text, no letters, no logos, no labels with writing, no props, no borders, no hands.',
-  refs.length ? 'Match the bottle, cap and label in the reference image exactly.' : '',
+  refs.length
+    ? 'Even soft studio lighting, sharp focus, realistic. The only text anywhere is the printed bottle label copied from the reference, crisp and legible. No second bottle, no other text, no props, no borders, no hands, no background from the reference photo.'
+    : 'Even soft studio lighting, sharp focus, realistic. No text, no letters, no logos, no labels with writing, no props, no borders, no hands.',
+  refs.length ? 'The bottle is shown straight on (front facing, not angled), upright, and must match the reference bottle exactly; ignore the smaller bottle and the backdrop in the reference photo.' : '',
 ].filter(Boolean).join(' ');
 
 const parts = [{ text: prompt }];
