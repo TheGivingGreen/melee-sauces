@@ -1,0 +1,14 @@
+{
+  "model": "gemini-nano-banana-3",
+  "keyHex": "#0000FF",
+  "maxAttemptsPerSheet": 3,
+  "maxCallsTotal": 12,
+  "product": "a flat glass flask sauce bottle with a short neck and a black cap, plain cream label with no text",
+  "refNote": "copy the larger bottle on the left of the reference only; ignore the smaller bottle and the backdrop",
+  "sheets": {
+    "1": { "fill": "deep red sauce", "items": ["red chili peppers", "garlic cloves", "red lotus petals"] },
+    "2": { "fill": "deep chili red sauce", "items": ["red chili peppers", "lime halves", "cilantro sprigs"] },
+    "3": { "fill": "dark green sauce", "items": ["green jalapeno peppers", "garlic cloves", "lime halves"] },
+    "4": { "fill": "deep red sauce", "items": ["habanero peppers", "mango slices", "red onion rings"] }
+  }
+}
