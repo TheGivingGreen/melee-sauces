@@ -28,7 +28,7 @@ for (const [name, w, h] of VIEWS) {
     const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u'));
     const frame = document.querySelector('.slide.is-current .frame').getBoundingClientRect();
     const toDesign = (b) => ({ x: (b.left - frame.left) / u, y: (b.top - frame.top) / u, w: b.width / u, h: b.height / u });
-    const bottle = toDesign(document.querySelector('.slide.is-current .bottle').getBoundingClientRect());
+    const product = toDesign(document.querySelector('.slide.is-current .product').getBoundingClientRect());
     const word = document.querySelector('.slide.is-current .word');
     const words = [...document.querySelectorAll('.word')].map((wd) => {
       const b = wd.getBoundingClientRect(); return { text: wd.textContent, size: parseFloat(wd.style.fontSize).toFixed(1), track: wd.style.letterSpacing, l: Math.round(b.left), r: Math.round(b.right) };
@@ -37,7 +37,7 @@ for (const [name, w, h] of VIEWS) {
       scrollX: document.documentElement.scrollWidth > vw || document.body.scrollWidth > vw,
       logoTabs: overlap(logo, tabs), tabsAccount: overlap(tabs, acc), offscreen, tabsOff,
       tabGap: getComputedStyle(document.getElementById('tabs')).columnGap, tabSize: getComputedStyle(document.getElementById('tabs')).fontSize,
-      u: u.toFixed(4), bottle: { x: bottle.x.toFixed(1), y: bottle.y.toFixed(1), w: bottle.w.toFixed(1), h: bottle.h.toFixed(1), cx: (bottle.x + bottle.w / 2).toFixed(1) },
+      u: u.toFixed(4), product: { x: product.x.toFixed(1), y: product.y.toFixed(1), w: product.w.toFixed(1), h: product.h.toFixed(1), cx: (product.x + product.w / 2).toFixed(1) },
       wordTop: parseFloat(word.style.top).toFixed(1), words,
       collisions: (() => {
         // every piece on every slide vs the fixed UI and the word's ink box (cap band x ink width)
@@ -56,10 +56,10 @@ for (const [name, w, h] of VIEWS) {
             const b = { l: b0.l, r: b0.r, t: b0.t - 7 * u, b: b0.b + 7 * u };
             const vis = { l: Math.max(b.l, 0), r: Math.min(b.r, vw), t: Math.max(b.t, 0), b: Math.min(b.b, vh) };
             if (vis.r <= vis.l || vis.b <= vis.t) return; // off screen
-            for (const [k, ub] of Object.entries(ui)) if (overlap(b, ub)) out.push(`sauce ${si + 1} piece ${pi + 1}${corner ? ' (blurred corner)' : ''} x ${k}`);
+            for (const [k, ub] of Object.entries(ui)) if (overlap(b, ub)) out.push(`product ${si + 1} piece ${pi + 1}${corner ? ' (blurred corner)' : ''} x ${k}`);
             if (!corner && overlap(b, word)) {
               const ox = Math.min(b.r, word.r) - Math.max(b.l, word.l), oy = Math.min(b.b, word.b) - Math.max(b.t, word.t);
-              out.push(`sauce ${si + 1} piece ${pi + 1} x word (${Math.round(100 * ox * oy / ((b.r - b.l) * (b.b - b.t)))}% of piece)`);
+              out.push(`product ${si + 1} piece ${pi + 1} x word (${Math.round(100 * ox * oy / ((b.r - b.l) * (b.b - b.t)))}% of piece)`);
             }
           });
         });
@@ -72,14 +72,14 @@ for (const [name, w, h] of VIEWS) {
   checks.errors = errors;
   checks.externalRequests = requests.filter((u) => !u.startsWith('file://'));
   report[name] = checks;
-  await page.screenshot({ path: `qa/${name}-${w}x${h}-sauce-1.png` });
-  // other sauces via keyboard (pauses autoplay)
+  await page.screenshot({ path: `qa/${name}-${w}x${h}-product-1.png` });
+  // other products via keyboard (pauses autoplay)
   const slides = await page.locator('.slide').count();
   for (let i = 2; i <= slides; i++) {
     await page.keyboard.press('ArrowRight');
     if (i === 2) { await page.waitForTimeout(600); await page.screenshot({ path: `qa/${name}-${w}x${h}-wipe-mid.png` }); await page.waitForTimeout(700); }
     else await page.waitForTimeout(1300);
-    await page.screenshot({ path: `qa/${name}-${w}x${h}-sauce-${i}.png` });
+    await page.screenshot({ path: `qa/${name}-${w}x${h}-product-${i}.png` });
   }
   await page.close();
 }

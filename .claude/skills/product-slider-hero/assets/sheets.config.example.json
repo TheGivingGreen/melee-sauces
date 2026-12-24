@@ -3,12 +3,13 @@
   "keyHex": "#0000FF",
   "maxAttemptsPerSheet": 3,
   "maxCallsTotal": 12,
-  "product": "a flat glass flask sauce bottle with a short neck and a black cap, plain cream label with no text",
-  "refNote": "copy the larger bottle on the left of the reference only; ignore the smaller bottle and the backdrop",
+  "product": "[PRODUCT LOOK from the fill-in block, e.g. shape, material, finish, colours; no invented text or logos]",
+  "pose": "standing upright and front facing",
+  "refNote": "[optional: which item in the reference photo to copy, and what to ignore]",
   "sheets": {
-    "1": { "fill": "deep red sauce", "items": ["red chili peppers", "garlic cloves", "red lotus petals"] },
-    "2": { "fill": "deep chili red sauce", "items": ["red chili peppers", "lime halves", "cilantro sprigs"] },
-    "3": { "fill": "dark green sauce", "items": ["green jalapeno peppers", "garlic cloves", "lime halves"] },
-    "4": { "fill": "deep red sauce", "items": ["habanero peppers", "mango slices", "red onion rings"] }
+    "1": { "variant": "[what makes product 1 different, e.g. its colour or finish]", "items": ["[PIECE A]", "[PIECE B]", "[PIECE C]"] },
+    "2": { "variant": "[PRODUCT 2 VARIANT]", "items": ["[PIECE A]", "[PIECE B]", "[PIECE C]"] },
+    "3": { "variant": "[PRODUCT 3 VARIANT]", "items": ["[PIECE A]", "[PIECE B]", "[PIECE C]"] },
+    "4": { "variant": "[PRODUCT 4 VARIANT]", "items": ["[PIECE A]", "[PIECE B]", "[PIECE C]"] }
   }
 }

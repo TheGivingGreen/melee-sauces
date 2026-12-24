@@ -1,12 +1,12 @@
 # Build spec (sections 1–13)
 
-> Read `SKILL.md` → "What changed from this spec in practice" first; those overrides win where they disagree with the text below. Everything in [BRACKETS] comes from the fill-in block.
+> Read the overrides in `SKILL.md` → Phase 4 first; they win where they disagree with the text below. Everything in [BRACKETS] comes from the fill-in block.
 
-# [BRAND NAME]: sauce slider hero
+# [BRAND NAME]: product slider hero
 
-Build a single-screen landing hero for the sauce brand [BRAND NAME]. It is a full-viewport product slider with four sauces: [SAUCE 1 NAME], [SAUCE 2 NAME], [SAUCE 3 NAME] and [SAUCE 4 NAME]. Each sauce floods the whole screen with one flat color. A huge white sauce word sits behind one centred sauce bottle, and ingredient pieces float around the bottle at different depths, with two large blurred pieces in the bottom-left and top-right corners. A tiny white nav sits on top, a tracked "SHOP NOW" label at the bottom centre and thin arrows in the bottom corners. Changing sauce plays a measured panel wipe: the current slide is covered from its right edge towards the left while its content drifts left, and the next sauce's word, bottle and ingredients slide in from the right with parallax. Everything must match the measurements below exactly. Use one HTML file with inline CSS and vanilla JavaScript, no frameworks and no build step.
+Build a single-screen landing hero for the product brand [BRAND NAME]. It is a full-viewport product slider with four products: [PRODUCT 1 NAME], [PRODUCT 2 NAME], [PRODUCT 3 NAME] and [PRODUCT 4 NAME]. Each product floods the whole screen with one flat color. A huge white product word sits behind one centred product, and accent pieces float around the product at different depths, with two large blurred pieces in the bottom-left and top-right corners. A tiny white nav sits on top, a tracked "SHOP NOW" label at the bottom centre and thin arrows in the bottom corners. Changing product plays a measured panel wipe: the current slide is covered from its right edge towards the left while its content drifts left, and the next product's word, product and accent pieces slide in from the right with parallax. Everything must match the measurements below exactly. Use one HTML file with inline CSS and vanilla JavaScript, no frameworks and no build step.
 
-Brand facts: nothing is known yet about [BRAND NAME] beyond its name. Never invent sauce names, ingredients, heat levels, history, taglines, prices or label text. Where a fact is missing, keep the bracketed placeholder visible and list it in the README.
+Brand facts: nothing is known yet about [BRAND NAME] beyond its name. Never invent product names, specs, materials, history, taglines, prices or label text. Where a fact is missing, keep the bracketed placeholder visible and list it in the README.
 
 ## 0. Project rules, budget and GitHub
 
@@ -14,43 +14,43 @@ Brand facts: nothing is known yet about [BRAND NAME] beyond its name. Never inve
 2. Git from the start. Run `git init` first. Create a .gitignore that covers at least .env, .env.*, node_modules/, work/ and any raw generation scratch files (raw PNG outputs, temporary cutouts, API logs). Never print, log or commit the key.
 3. Before every commit, run `git status` and `git check-ignore .env`, and confirm .env is ignored and not staged. If it ever shows as staged, unstage it before committing.
 4. Commit at sensible milestones: (a) after the assets are generated and measured, (b) after the page is built, (c) after QA fixes, (d) the README at the end.
-5. GitHub at the end, only after the QA screenshots are done and only once [OWNER] gives his go: run `gh auth status` first. If [OWNER] is not logged in, stop and ask him to run `gh auth login` himself. Never ask for or paste a token. Then create a PRIVATE repo named [REPO NAME] ([REPO NAME] unless [OWNER] says otherwise) and push: `gh repo create [REPO NAME] --private --source=. --push` (swap in [REPO NAME] if different). Check `git status` again before the push to confirm .env is not tracked.
+5. GitHub at the end, only after the QA screenshots are done and only once [OWNER] gives their go: run `gh auth status` first. If [OWNER] is not logged in, stop and ask them to run `gh auth login` themselves. Never ask for or paste a token. Then create a PRIVATE repo named [REPO NAME] ([REPO NAME] unless [OWNER] says otherwise) and push: `gh repo create [REPO NAME] --private --source=. --push` (swap in [REPO NAME] if different). Check `git status` again before the push to confirm .env is not tracked.
 6. API key. The Gemini key is in ./.env as GEMINI_API_KEY. Run generation with `node --env-file=.env`.
-7. Budget cap: $10 total for image generation. Before generating anything, show [OWNER] the sheet plan (one sheet per sauce, what goes in each of the 4 cells, whether a bottle reference photo exists) and your estimated image count and cost including retries, then stop and wait for his go.
+7. Budget cap: $10 total for image generation. Before generating anything, show [OWNER] the sheet plan (one sheet per product, what goes in each of the 4 cells, whether a product reference photo exists) and your estimated image count and cost including retries, then stop and wait for their go.
 8. Retries: at most 2 retries per image (3 attempts total). Do not loop. The demolab helper retries failed requests on its own up to 4 times, so count every call towards the limit and, if needed, make the generation call yourself with the same @google/genai setup the helper uses so retries stay capped.
 
 ## 1. Assets
 
 ### 1.1 Phase 1: generate the cutout sheets
 
-All product imagery comes from four transparent "cutout sheets", one per sauce, generated for this project. Do not use any third-party, stock or hotlinked image. Each sheet is 2048 x 2048 px with transparency, laid out as an invisible 2 x 2 grid: the top-left cell holds the sauce bottle, and the other three cells hold three different ingredient pieces (Item 1 top-right, Item 2 bottom-left, Item 3 bottom-right). Each item sits fully inside its own quadrant with clear empty space around it and nothing crossing the centre lines.
+All product imagery comes from four transparent "cutout sheets", one per product, generated for this project. Do not use any third-party, stock or hotlinked image. Each sheet is 2048 x 2048 px with transparency, laid out as an invisible 2 x 2 grid: the top-left cell holds the product, and the other three cells hold three different accent pieces (Item 1 top-right, Item 2 bottom-left, Item 3 bottom-right). Each item sits fully inside its own quadrant with clear empty space around it and nothing crossing the centre lines.
 
 1. Use the image generation helpers from the demolab nano-banana-parallax skill (https://github.com/google-gemini/demolab). Find the installed skill folder (under ~/.claude/plugins) and read its SKILL.md and scripts/layer_pipeline.mjs to see how the helpers work. The `generate` subcommand calls gemini-nano-banana-3 through @google/genai and supports `--background transparent`, `--ref <image>` (repeatable), `--ratio` and `--size`.
 2. Request a square sheet: `--ratio 1:1 --background transparent --size 2K`. If 2K is not accepted, use the closest supported size. Then use sharp to make the saved sheet exactly 2048 x 2048 with the alpha channel kept.
-3. If ./brand/bottle-N.jpg exists for that sauce, pass it with `--ref` so the bottle, cap and label match the real product. If there is no photo, use [BOTTLE DESCRIPTION TBD] if it was filled in; otherwise generate a plain unbranded glass sauce bottle with no invented label text, and note it in the README as a stand-in.
+3. If ./brand/product-N.jpg exists for that product, pass it with `--ref` so the shape, finish and any markings match the real product. If there is no photo, use [PRODUCT LOOK] if it was filled in; otherwise generate a plain unbranded product with no invented text or logos, and note it in the README as a stand-in.
 4. Example command (run from the project folder, adjust the skill path):
 
-   node --env-file=.env <skill_dir>/scripts/layer_pipeline.mjs generate --background transparent --ratio 1:1 --size 2K --ref brand/bottle-1.jpg --prompt "<sheet prompt>" --out work/sheet-1-raw.png
+   node --env-file=.env <skill_dir>/scripts/layer_pipeline.mjs generate --background transparent --ratio 1:1 --size 2K --ref brand/product-1.jpg --prompt "<sheet prompt>" --out work/sheet-1-raw.png
 
-5. Sheet prompt content: a product photography style cutout sheet, 2 x 2 grid, top-left the [SAUCE N NAME] sauce bottle upright and front facing, the other three cells showing [SAUCE N INGREDIENT A], [SAUCE N INGREDIENT B] and [SAUCE N INGREDIENT C] as separate floating pieces, even studio lighting, sharp focus, each item isolated on a transparent background, no shadows on the background, no text other than the real label, no props, no borders.
+5. Sheet prompt content: a product photography style cutout sheet, 2 x 2 grid, top-left the [PRODUCT N NAME] product upright and front facing, the other three cells showing [PRODUCT N PIECE A], [PRODUCT N PIECE B] and [PRODUCT N PIECE C] as separate floating pieces, even studio lighting, sharp focus, each item isolated on a transparent background, no shadows on the background, no text other than the real label, no props, no borders.
 6. Transparency check: run the skill's `inspect-alpha` on each sheet. If the model did not produce true transparency (background opaque, painted checkerboard, or a white halo), remove the flat background yourself with sharp by keying out the background color from the edges, then clean the edges. Reject any sheet with a visible fringe.
-7. Check each sheet visually: 4 separate items, correct quadrants, the right ingredients, the bottle matching the reference. Regenerate only within the retry limit.
+7. Check each sheet visually: 4 separate items, correct quadrants, the right accent pieces, the product matching the reference. Regenerate only within the retry limit.
 8. Save the final sheets as WebP with alpha in ./assets: assets/sheet-1.webp, assets/sheet-2.webp, assets/sheet-3.webp, assets/sheet-4.webp. Load them from these local paths. Keep raw outputs in work/, which is gitignored.
 
 ### 1.2 Measure the crop boxes
 
-Never slice the sheets into separate files. Every bottle and ingredient piece is a CSS background crop of its sheet.
+Never slice the sheets into separate files. Every product and accent piece is a CSS background crop of its sheet.
 
 Measure each item's real bounding box yourself. Do not reuse numbers from the reference site. For each sheet, split it into its four quadrants with sharp, and for each quadrant find the alpha bounds (the tight box of pixels with alpha above a small threshold, ignoring stray specks). Convert quadrant coordinates back to sheet pixels and write them as [x, y, width, height]. Save a preview image per sheet in ./qa with the measured boxes drawn on, and check it.
 
 These are the measured item boxes inside each sheet, as [x, y, width, height] in sheet pixels (fill in after measuring):
 
-| Sheet | Item 0: bottle | Item 1 (top-right) | Item 2 (bottom-left) | Item 3 (bottom-right) |
+| Sheet | Item 0: product | Item 1 (top-right) | Item 2 (bottom-left) | Item 3 (bottom-right) |
 |---|---|---|---|---|
-| Sauce 1 | [MEASURED] | [SAUCE 1 INGREDIENT A]: [MEASURED] | [SAUCE 1 INGREDIENT B]: [MEASURED] | [SAUCE 1 INGREDIENT C]: [MEASURED] |
-| Sauce 2 | [MEASURED] | [SAUCE 2 INGREDIENT A]: [MEASURED] | [SAUCE 2 INGREDIENT B]: [MEASURED] | [SAUCE 2 INGREDIENT C]: [MEASURED] |
-| Sauce 3 | [MEASURED] | [SAUCE 3 INGREDIENT A]: [MEASURED] | [SAUCE 3 INGREDIENT B]: [MEASURED] | [SAUCE 3 INGREDIENT C]: [MEASURED] |
-| Sauce 4 | [MEASURED] | [SAUCE 4 INGREDIENT A]: [MEASURED] | [SAUCE 4 INGREDIENT B]: [MEASURED] | [SAUCE 4 INGREDIENT C]: [MEASURED] |
+| Product 1 | [MEASURED] | [PRODUCT 1 PIECE A]: [MEASURED] | [PRODUCT 1 PIECE B]: [MEASURED] | [PRODUCT 1 PIECE C]: [MEASURED] |
+| Product 2 | [MEASURED] | [PRODUCT 2 PIECE A]: [MEASURED] | [PRODUCT 2 PIECE B]: [MEASURED] | [PRODUCT 2 PIECE C]: [MEASURED] |
+| Product 3 | [MEASURED] | [PRODUCT 3 PIECE A]: [MEASURED] | [PRODUCT 3 PIECE B]: [MEASURED] | [PRODUCT 3 PIECE C]: [MEASURED] |
+| Product 4 | [MEASURED] | [PRODUCT 4 PIECE A]: [MEASURED] | [PRODUCT 4 PIECE B]: [MEASURED] | [PRODUCT 4 PIECE C]: [MEASURED] |
 
 How to crop: to show item [bx, by, bw, bh] at a target width W (design px), use the scale s = W / bw. The element is W wide and bh x s tall. Its background-size is (2048 x s) by (2048 x s), and its background-position is (-bx x s, -by x s), with background-repeat no-repeat.
 
@@ -62,10 +62,10 @@ Use Google Fonts, self-hosted as latin WOFF2 files in ./fonts with font-display 
 |---|---|---|
 | Oswald | 500 | nav tabs, Cart, Register |
 | Oswald | 600 | SHOP NOW |
-| Oswald | 700 | the giant sauce word |
+| Oswald | 700 | the giant product word |
 | Alfa Slab One | 400 | the "[BRAND NAME]" wordmark (fallback if no logo file) |
 
-Why these: Oswald is a bold condensed gothic that reads like a sauce label and keeps long sauce names big, and Alfa Slab One is a heavy slab serif that gives the wordmark a bold, printed label feel.
+Why these: Oswald is a bold condensed gothic that keeps long product names big, and Alfa Slab One is a heavy slab serif that gives the wordmark a bold, printed label feel.
 
 The body font stack is Oswald, then system-ui, then sans-serif. All text is pure white #FFFFFF and antialiased.
 
@@ -73,16 +73,16 @@ Font metrics: the word placement rules in 5.1 were measured on Poppins. Measure 
 
 ## 3. Head and colour tokens
 
-The page title is "[BRAND NAME] | [TAGLINE TBD]". If [TAGLINE TBD] is still a placeholder, use just "[BRAND NAME]". Use a standard viewport meta (width=device-width, initial-scale=1). html and body are 100% tall with overflow hidden (the page never scrolls), and body background is [SAUCE 1 COLOR HEX]. body has touch-action pan-y so horizontal swipes reach the script.
+The page title is "[BRAND NAME] | [TAGLINE TBD]". If [TAGLINE TBD] is still a placeholder, use just "[BRAND NAME]". Use a standard viewport meta (width=device-width, initial-scale=1). html and body are 100% tall with overflow hidden (the page never scrolls), and body background is [PRODUCT 1 COLOR HEX]. body has touch-action pan-y so horizontal swipes reach the script.
 
-| Sauce | Backdrop colour | Word |
+| Product | Backdrop colour | Word |
 |---|---|---|
-| Sauce 1 | [SAUCE 1 COLOR HEX] | [SAUCE 1 NAME] |
-| Sauce 2 | [SAUCE 2 COLOR HEX] | [SAUCE 2 NAME] |
-| Sauce 3 | [SAUCE 3 COLOR HEX] | [SAUCE 3 NAME] |
-| Sauce 4 | [SAUCE 4 COLOR HEX] | [SAUCE 4 NAME] |
+| Product 1 | [PRODUCT 1 COLOR HEX] | [PRODUCT 1 NAME] |
+| Product 2 | [PRODUCT 2 COLOR HEX] | [PRODUCT 2 NAME] |
+| Product 3 | [PRODUCT 3 COLOR HEX] | [PRODUCT 3 NAME] |
+| Product 4 | [PRODUCT 4 COLOR HEX] | [PRODUCT 4 NAME] |
 
-Backdrop colors should be flat and slightly muted, drawn from each sauce's own color, and white text on them must stay legible. Report the contrast ratio of white against each backdrop in the README and flag any that fail. Do not pick final hexes yourself; if one is still a placeholder, use a neutral mid grey #9A9A9A as a stand-in and list it.
+Backdrop colors should be flat and slightly muted, drawn from each product's own color, and white text on them must stay legible. Report the contrast ratio of white against each backdrop in the README and flag any that fail. Do not pick final hexes yourself; if one is still a placeholder, use a neutral mid grey #9A9A9A as a stand-in and list it.
 
 Every small UI text element carries the text-shadow 0 1px 6px rgba(90,70,40,0.18), so the white stays legible on lighter backdrops.
 
@@ -94,16 +94,16 @@ The nav and bottom controls do not use --u. They use their own unit, --n = clamp
 
 ## 5. DOM and desktop measurements
 
-A fixed full-viewport stage (overflow hidden, user-select none) holds four stacked slide sections, one per sauce. Each section is absolutely positioned at inset 0 with overflow hidden and its sauce backdrop colour. Each slide holds one frame, and the frame holds five full-size layers in this stacking order (bottom to top): word, shadow, bottle, ingredient, corner. Each layer moves as a unit during transitions.
+A fixed full-viewport stage (overflow hidden, user-select none) holds four stacked slide sections, one per product. Each section is absolutely positioned at inset 0 with overflow hidden and its product backdrop colour. Each slide holds one frame, and the frame holds five full-size layers in this stacking order (bottom to top): word, shadow, product, accent, corner. Each layer moves as a unit during transitions.
 
-### 5.1 The sauce word (word layer)
+### 5.1 The product word (word layer)
 
 The word is centred horizontally across the 1440-wide frame, set in Oswald 700 with line-height 1, white-space nowrap and pure white. Its size is computed by script:
 
 1. Default size is 445 design px with letter-spacing 0.005em. At that size the cap height is (cap ratio) x 445.
 2. If the word's ink width at 445 px would exceed 1330 design px, letter-spacing changes to -0.035em and the size becomes the largest that makes the ink width 1400 design px (capped at 445). Ink width is measured with a canvas measureText of the word in 700-weight Oswald at 100 px, using actualBoundingBoxLeft + actualBoundingBoxRight.
 3. Vertical placement keeps every word centred on the same cap line: baseline = 403.5 + (cap ratio) x F / 2, and the element's top = baseline - (baseline offset) x F. Use the Oswald values measured in section 2.
-4. If a sauce name is more than one word, keep it on one line with nowrap and let this long-word rule shrink it.
+4. If a product name is more than one word, keep it on one line with nowrap and let this long-word rule shrink it.
 
 ### 5.2 Floor shadows (shadow layer)
 
@@ -111,79 +111,79 @@ There are four soft ellipses, the same on every slide. Each is a radial-gradient
 
 | Shadow | cx | cy | w | h |
 |---|---|---|---|---|
-| under left ingredient | 345 | 650 | 170 | 24 |
-| under bottle | 720 | 708 | 320 | 30 |
-| under right ingredient | 1318 | 638 | 160 | 22 |
-| under bottom-right ingredient | 1045 | 760 | 150 | 22 |
+| under left accent | 345 | 650 | 170 | 24 |
+| under product | 720 | 708 | 320 | 30 |
+| under right accent | 1318 | 638 | 160 | 22 |
+| under bottom-right accent | 1045 | 760 | 150 | 22 |
 
-### 5.3 Bottle (bottle layer)
+### 5.3 Product (product layer)
 
-Each bottle is item 0 of its sheet, placed at left x, top y and width w in design px, with height following the sheet ratio. The bottle never bobs.
+Each product is item 0 of its sheet, placed at left x, top y and width w in design px, with height following the sheet ratio. The product never bobs.
 
 Starting positions, carried over from the reference layout:
 
-| Sauce | x | y | w |
+| Product | x | y | w |
 |---|---|---|---|
-| Sauce 1 | 518 | 138 | 372 |
-| Sauce 2 | 504 | 135 | 403 |
-| Sauce 3 | 512 | 135 | 383 |
-| Sauce 4 | 512 | 135 | 386 |
+| Product 1 | 518 | 138 | 372 |
+| Product 2 | 504 | 135 | 403 |
+| Product 3 | 512 | 135 | 383 |
+| Product 4 | 512 | 135 | 386 |
 
-Bottle height rule: the reference bottles rendered about 595 design px tall. Because each generated bottle has its own proportions, set each bottle's width so its rendered height is about 595 design px (w = 595 x bw / bh from its measured box), then centre it horizontally on the centre x of its starting position (Sauce 1 at 704, Sauces 2, 3 and 4 at about 705) and keep the same top y. Tune positions only if the QA screenshots show overlaps.
+Product height rule: the reference products rendered about 595 design px tall. Because each generated product has its own proportions, set each product's width so its rendered height is about 595 design px (w = 595 x bw / bh from its measured box), then centre it horizontally on the centre x of its starting position (Product 1 at 704, Products 2, 3 and 4 at about 705) and keep the same top y. Tune positions only if the QA screenshots show overlaps.
 
-### 5.4 Ingredient pieces (ingredient and corner layers)
+### 5.4 Accent pieces (accent and corner layers)
 
-Each slide has seven pieces: five sharp mid-size ones in the ingredient layer and two large blurred ones in the corner layer (filter blur 9u). The columns are the sheet item, left x, top y, width in design px, base rotation in degrees, and whether the outer element is mirrored with scaleX(-1). These are the starting positions from the reference layout. Item numbers map to the quadrants: Item 1 top-right, Item 2 bottom-left, Item 3 bottom-right.
+Each slide has seven pieces: five sharp mid-size ones in the accent layer and two large blurred ones in the corner layer (filter blur 9u). The columns are the sheet item, left x, top y, width in design px, base rotation in degrees, and whether the outer element is mirrored with scaleX(-1). These are the starting positions from the reference layout. Item numbers map to the quadrants: Item 1 top-right, Item 2 bottom-left, Item 3 bottom-right.
 
-Sauce 1 (starting layout A):
-
-| Piece | Item | x | y | w | Rotation | Mirror | Layer |
-|---|---|---|---|---|---|---|---|
-| Ingredient B, top-left | 2 | 383 | 178 | 104 | 0 | no | ingredient |
-| Ingredient C, upper right of the bottle | 3 | 960 | 232 | 118 | 0 | no | ingredient |
-| Ingredient A, mid-left | 1 | 295 | 478 | 129 | -8 | no | ingredient |
-| Ingredient A, far right | 1 | 1247 | 455 | 123 | 15 | no | ingredient |
-| Ingredient B, lower right | 2 | 968 | 590 | 110 | 30 | no | ingredient |
-| Ingredient A, blurred, bottom-left corner | 1 | -15 | 590 | 255 | 0 | no | corner |
-| Ingredient C, blurred, top-right corner | 3 | 1282 | 40 | 200 | 0 | no | corner |
-
-Sauce 2 (starting layout B):
+Product 1 (starting layout A):
 
 | Piece | Item | x | y | w | Rotation | Mirror | Layer |
 |---|---|---|---|---|---|---|---|
-| Ingredient B, top-left | 2 | 376 | 170 | 144 | -150 | yes | ingredient |
-| Ingredient C, upper right | 3 | 960 | 228 | 152 | 0 | no | ingredient |
-| Ingredient A, mid-left | 1 | 303 | 460 | 168 | 0 | no | ingredient |
-| Ingredient B, far right | 2 | 1187 | 462 | 148 | -25 | no | ingredient |
-| Ingredient B, lower right | 2 | 946 | 606 | 150 | 10 | yes | ingredient |
-| Ingredient A, blurred, bottom-left corner | 1 | -10 | 575 | 260 | 0 | no | corner |
-| Ingredient C, blurred, top-right corner | 3 | 1285 | 30 | 200 | 0 | no | corner |
+| Piece B, top-left | 2 | 383 | 178 | 104 | 0 | no | accent |
+| Piece C, upper right of the product | 3 | 960 | 232 | 118 | 0 | no | accent |
+| Piece A, mid-left | 1 | 295 | 478 | 129 | -8 | no | accent |
+| Piece A, far right | 1 | 1247 | 455 | 123 | 15 | no | accent |
+| Piece B, lower right | 2 | 968 | 590 | 110 | 30 | no | accent |
+| Piece A, blurred, bottom-left corner | 1 | -15 | 590 | 255 | 0 | no | corner |
+| Piece C, blurred, top-right corner | 3 | 1282 | 40 | 200 | 0 | no | corner |
 
-Sauce 3 (starting layout C):
-
-| Piece | Item | x | y | w | Rotation | Mirror | Layer |
-|---|---|---|---|---|---|---|---|
-| Ingredient A, top-left | 1 | 387 | 147 | 123 | 0 | no | ingredient |
-| Ingredient B, upper right | 2 | 970 | 223 | 136 | -10 | yes | ingredient |
-| Ingredient C, mid-left | 3 | 298 | 483 | 132 | 15 | no | ingredient |
-| Ingredient B, far right | 2 | 1245 | 462 | 150 | 20 | no | ingredient |
-| Ingredient C, lower right | 3 | 950 | 582 | 130 | -12 | no | ingredient |
-| Ingredient C, blurred, bottom-left corner | 3 | 0 | 585 | 235 | 0 | no | corner |
-| Ingredient A, blurred, top-right corner | 1 | 1280 | 30 | 190 | 0 | no | corner |
-
-Sauce 4 (starting layout D):
+Product 2 (starting layout B):
 
 | Piece | Item | x | y | w | Rotation | Mirror | Layer |
 |---|---|---|---|---|---|---|---|
-| Ingredient A, top-left | 1 | 372 | 142 | 128 | 0 | no | ingredient |
-| Ingredient B, upper right | 2 | 955 | 225 | 117 | 20 | no | ingredient |
-| Ingredient C, mid-left | 3 | 290 | 455 | 140 | -10 | no | ingredient |
-| Ingredient C, far right | 3 | 1250 | 432 | 135 | 15 | no | ingredient |
-| Ingredient B, lower right | 2 | 962 | 558 | 146 | -15 | no | ingredient |
-| Ingredient A, blurred, bottom-left corner | 1 | -10 | 555 | 245 | 0 | no | corner |
-| Ingredient A, blurred, top-right corner | 1 | 1285 | 35 | 200 | 20 | no | corner |
+| Piece B, top-left | 2 | 376 | 170 | 144 | -150 | yes | accent |
+| Piece C, upper right | 3 | 960 | 228 | 152 | 0 | no | accent |
+| Piece A, mid-left | 1 | 303 | 460 | 168 | 0 | no | accent |
+| Piece B, far right | 2 | 1187 | 462 | 148 | -25 | no | accent |
+| Piece B, lower right | 2 | 946 | 606 | 150 | 10 | yes | accent |
+| Piece A, blurred, bottom-left corner | 1 | -10 | 575 | 260 | 0 | no | corner |
+| Piece C, blurred, top-right corner | 3 | 1285 | 30 | 200 | 0 | no | corner |
 
-Each piece is an outer element (position, size, optional mirror) that holds an inner element, which carries the background crop and the idle bob animation. The base rotation is applied inside the bob, so the mirror and the rotation never fight. If a generated ingredient has a very different shape from the reference fruit, keep the width and position and only adjust if the QA screenshots show overlaps or pieces clipped oddly.
+Product 3 (starting layout C):
+
+| Piece | Item | x | y | w | Rotation | Mirror | Layer |
+|---|---|---|---|---|---|---|---|
+| Piece A, top-left | 1 | 387 | 147 | 123 | 0 | no | accent |
+| Piece B, upper right | 2 | 970 | 223 | 136 | -10 | yes | accent |
+| Piece C, mid-left | 3 | 298 | 483 | 132 | 15 | no | accent |
+| Piece B, far right | 2 | 1245 | 462 | 150 | 20 | no | accent |
+| Piece C, lower right | 3 | 950 | 582 | 130 | -12 | no | accent |
+| Piece C, blurred, bottom-left corner | 3 | 0 | 585 | 235 | 0 | no | corner |
+| Piece A, blurred, top-right corner | 1 | 1280 | 30 | 190 | 0 | no | corner |
+
+Product 4 (starting layout D):
+
+| Piece | Item | x | y | w | Rotation | Mirror | Layer |
+|---|---|---|---|---|---|---|---|
+| Piece A, top-left | 1 | 372 | 142 | 128 | 0 | no | accent |
+| Piece B, upper right | 2 | 955 | 225 | 117 | 20 | no | accent |
+| Piece C, mid-left | 3 | 290 | 455 | 140 | -10 | no | accent |
+| Piece C, far right | 3 | 1250 | 432 | 135 | 15 | no | accent |
+| Piece B, lower right | 2 | 962 | 558 | 146 | -15 | no | accent |
+| Piece A, blurred, bottom-left corner | 1 | -10 | 555 | 245 | 0 | no | corner |
+| Piece A, blurred, top-right corner | 1 | 1285 | 35 | 200 | 20 | no | corner |
+
+Each piece is an outer element (position, size, optional mirror) that holds an inner element, which carries the background crop and the idle bob animation. The base rotation is applied inside the bob, so the mirror and the rotation never fight. If a generated accent has a very different shape from the reference fruit, keep the width and position and only adjust if the QA screenshots show overlaps or pieces clipped oddly.
 
 ### 5.5 Nav (fixed UI, --n units)
 
@@ -191,20 +191,20 @@ The UI layer is fixed at inset 0 with z-index 10 and pointer-events none. Only l
 
 1. Header row: from 50n to the left and right edges, 26n from the top, 50n tall, flex with items centred vertically.
 2. Logo: by default the text wordmark "[BRAND NAME]" in Alfa Slab One 400 at 51n, letter-spacing -0.02em, line-height 1, linking to #. If ./brand/logo.png exists (or the file named in [LOGO FILE]), use that image instead at 51n tall with automatic width, with alt text "[BRAND NAME]". Never redraw or recolor the logo.
-3. Sauce tabs: absolutely centred in the header (left 50%, translateX -50%), flex with gap 88n, in Oswald 500 at 21n. The buttons read [SAUCE 1 NAME], [SAUCE 2 NAME], [SAUCE 3 NAME], [SAUCE 4 NAME], each with 6n vertical padding. If long names make the tabs run into the logo or the account links, reduce the gap, and say so in the README.
+3. Product tabs: absolutely centred in the header (left 50%, translateX -50%), flex with gap 88n, in Oswald 500 at 21n. The buttons read [PRODUCT 1 NAME], [PRODUCT 2 NAME], [PRODUCT 3 NAME], [PRODUCT 4 NAME], each with 6n vertical padding. If long names make the tabs run into the logo or the account links, reduce the gap, and say so in the README.
 4. Underline: one 2 px white bar with 2 px radius, absolutely positioned 2n below the tab row. It always takes the active tab's width and its offsetLeft as translateX, and moves over 0.6 s with cubic-bezier(0.65, 0, 0.35, 1) on both transform and width. The active tab gets aria-current true.
 5. Account links: pushed to the right with margin-left auto, flex with gap 22n, in Oswald 500 at 21n: "Cart", a "|" separator at 0.9 opacity, then "Register".
 
 ### 5.6 Bottom controls (fixed UI)
 
 1. SHOP NOW: a link centred horizontally (left 50%, translateX -50%), 36n from the bottom, in Oswald 600 at 21n with letter-spacing 0.2em, and 10n x 16n padding.
-2. Arrows: a previous button 36n from the left and a next button 36n from the right, both 30n from the bottom. Each is 52n square with its icon centred. The icons are 28n square SVGs in a 28 x 28 viewBox, white stroke 2 with round caps and joins. The previous arrow is the path M24 14H4 M12 6l-8 8 8 8, and the next arrow is M4 14h20 M16 6l8 8-8 8. Their aria-labels are "Previous sauce" and "Next sauce".
+2. Arrows: a previous button 36n from the left and a next button 36n from the right, both 30n from the bottom. Each is 52n square with its icon centred. The icons are 28n square SVGs in a 28 x 28 viewBox, white stroke 2 with round caps and joins. The previous arrow is the path M24 14H4 M12 6l-8 8 8 8, and the next arrow is M4 14h20 M16 6l8 8-8 8. Their aria-labels are "Previous product" and "Next product".
 
 ## 6. Idle motion
 
-Every ingredient piece (not the bottle) bobs forever: an alternate infinite ease-in-out keyframe from translateY(-7u) with rotate(base - 3deg) to translateY(+7u) with rotate(base + 3deg). Each piece gets a random duration between 3.2 s and 5.0 s and a random negative delay between 0 and -4 s, so no two pieces move in step.
+Every accent piece (not the product) bobs forever: an alternate infinite ease-in-out keyframe from translateY(-7u) with rotate(base - 3deg) to translateY(+7u) with rotate(base + 3deg). Each piece gets a random duration between 3.2 s and 5.0 s and a random negative delay between 0 and -4 s, so no two pieces move in step.
 
-## 7. Sauce change (measured from the reference)
+## 7. Product change (measured from the reference)
 
 Only one slide is visible at rest; it has z-index 2 and the others are hidden. When changing from slide A to slide B in direction dir (+1 for next, -1 for previous):
 
@@ -218,9 +218,9 @@ Only one slide is visible at rest; it has z-index 2 and the others are hidden. W
    This gives a slow start (about half the time to cover the first quarter), a rush through the middle and a long soft settle.
 3. Covering A: going forward, A is clipped with clip-path inset(0 c x 100% 0 0), so its right edge sweeps from the right of the screen to the left. Going back, it is clipped with inset(0 0 0 c x 100%) instead.
 4. A drifts away: all five of A's layers translate on x by -dir x c x 0.14 x the frame width.
-5. B arrives with parallax: B's layers start pushed towards the incoming side and settle to 0. The offset is dir x (1 - k) x factor x the frame width, where k = easeOutQuad of (t - 0.5) / 0.42, clamped to 0 to 1, and t keeps counting past 1 until k reaches 1. So B's content starts moving halfway through the sweep and lands about 0.9 s after the click. The factors make the ingredients travel farther than the word: word 0.40, shadow 0.30, bottle 0.15, ingredient 0.55, corner 0.75.
+5. B arrives with parallax: B's layers start pushed towards the incoming side and settle to 0. The offset is dir x (1 - k) x factor x the frame width, where k = easeOutQuad of (t - 0.5) / 0.42, clamped to 0 to 1, and t keeps counting past 1 until k reaches 1. So B's content starts moving halfway through the sweep and lands about 0.9 s after the click. The factors make the accent pieces travel farther than the word: word 0.40, shadow 0.30, product 0.15, accent 0.55, corner 0.75.
 6. Finish: B becomes the current slide, every clip and transform is cleared, and the other slides are hidden. Clicks during a transition are ignored.
-7. Ordering: next from the last sauce wraps to Sauce 1 and still plays the forward (right-to-left) direction; previous from Sauce 1 goes to the last sauce. Clicking a tab goes forward when the target is to the right of the current tab and backward when it is to the left. The underline starts moving the moment a change begins.
+7. Ordering: next from the last product wraps to Product 1 and still plays the forward (right-to-left) direction; previous from Product 1 goes to the last product. Clicking a tab goes forward when the target is to the right of the current tab and backward when it is to the left. The underline starts moving the moment a change begins.
 
 ## 8. Opening sequence
 
@@ -228,11 +228,11 @@ Once document.fonts.ready resolves, the word and the slide layers are laid out a
 
 | Element | Animation | Delay | Duration | Easing |
 |---|---|---|---|---|
-| Sauce 1 word layer | translateX from +0.40 x frame width to 0 | 0 | 900 ms | cubic-bezier(0.22, 0.8, 0.3, 1) |
-| Sauce 1 shadow layer | from +0.30 x frame width to 0 | 0 | 900 ms | same |
-| Sauce 1 bottle layer | from +0.15 x frame width to 0 | 0 | 900 ms | same |
-| Sauce 1 ingredient layer | from +0.55 x frame width to 0 | 0 | 900 ms | same |
-| Sauce 1 corner layer | from +0.75 x frame width to 0 | 0 | 900 ms | same |
+| Product 1 word layer | translateX from +0.40 x frame width to 0 | 0 | 900 ms | cubic-bezier(0.22, 0.8, 0.3, 1) |
+| Product 1 shadow layer | from +0.30 x frame width to 0 | 0 | 900 ms | same |
+| Product 1 product layer | from +0.15 x frame width to 0 | 0 | 900 ms | same |
+| Product 1 accent layer | from +0.55 x frame width to 0 | 0 | 900 ms | same |
+| Product 1 corner layer | from +0.75 x frame width to 0 | 0 | 900 ms | same |
 | Logo | opacity 0 to 1 and translate 0 14px to 0 | 250 ms | 1000 ms | same |
 | Tabs | the same rise | 330 ms | 1000 ms | same |
 | Cart / Register | the same rise | 410 ms | 1000 ms | same |
@@ -244,8 +244,8 @@ Use the separate `translate` property for the UI rise, not transform, so the cen
 
 ## 9. Controls
 
-1. Autoplay: every 2600 ms, if the page is visible and no one has interacted in the last 6 s, go to the next sauce (forward).
-2. Tabs: go to that sauce.
+1. Autoplay: every 2600 ms, if the page is visible and no one has interacted in the last 6 s, go to the next product (forward).
+2. Tabs: go to that product.
 3. Arrows: previous and next.
 4. Keyboard: ArrowLeft and ArrowRight do the same as the arrows.
 5. Swipe and drag: on pointerdown over the stage, record x and y. On pointerup anywhere, if the horizontal distance is over 45 px and larger than the vertical distance, a swipe left goes forward and a swipe right goes back.
@@ -255,8 +255,8 @@ Use the separate `translate` property for the UI rise, not transform, so the cen
 
 The mobile layout applies when the viewport is 820 px wide or less, or taller than it is wide.
 
-1. Scene scale: u = min(width / 640, (height - 200) / 620), and the frame is nudged 8 px down. This shows the central part of the design frame: the bottle, the inner ingredients and the word. The two blurred corner pieces fall outside the view.
-2. Word on mobile: the word fits 92% of the visible frame width (visible width = min(1440, viewportWidth / u) x 0.92), with the same long-word letter-spacing rule. It stays centred on the same cap line, behind the bottle.
+1. Scene scale: u = min(width / 640, (height - 200) / 620), and the frame is nudged 8 px down. This shows the central part of the design frame: the product, the inner accent pieces and the word. The two blurred corner pieces fall outside the view.
+2. Word on mobile: the word fits 92% of the visible frame width (visible width = min(1440, viewportWidth / u) x 0.92), with the same long-word letter-spacing rule. It stays centred on the same cap line, behind the product.
 3. UI on mobile: --n becomes 1px.
    1. The header sits 20 px from each side and 16 px from the top, 40 px tall.
    2. The logo is 34 px (34 px tall for a logo image).
@@ -269,17 +269,17 @@ The mobile layout applies when the viewport is 820 px wide or less, or taller th
 
 ## 11. Reduced motion
 
-With prefers-reduced-motion: reduce, the ingredient pieces stop bobbing and hold their base rotation. Sauce changes swap instantly with no wipe or parallax, the underline jumps, there is no opening sequence (everything is visible at once), and autoplay still advances the sauces.
+With prefers-reduced-motion: reduce, the accent pieces stop bobbing and hold their base rotation. Product changes swap instantly with no wipe or parallax, the underline jumps, there is no opening sequence (everything is visible at once), and autoplay still advances the products.
 
 ## 12. Acceptance checklist
 
-1. At 1440 x 900 the Sauce 1 slide shows its backdrop color; the Sauce 1 word at 445 px (unless the long-word rule shrinks it) with its cap line centred at y 403.5; the bottle about 595 design px tall, centred near x 704 with top y 138; and the seven ingredient pieces at the Sauce 1 positions, with the two corner pieces blurred.
-2. Words never overflow the screen; long sauce names get smaller with tighter tracking.
-3. The sauce change takes 970 ms with the slow, fast, soft rhythm of the coverage table. The old slide drifts left and stays as a shrinking strip at the left edge. The new content slides in from the right with the ingredients travelling farther than the word.
+1. At 1440 x 900 the Product 1 slide shows its backdrop color; the Product 1 word at 445 px (unless the long-word rule shrinks it) with its cap line centred at y 403.5; the product about 595 design px tall, centred near x 704 with top y 138; and the seven accent pieces at the Product 1 positions, with the two corner pieces blurred.
+2. Words never overflow the screen; long product names get smaller with tighter tracking.
+3. The product change takes 970 ms with the slow, fast, soft rhythm of the coverage table. The old slide drifts left and stays as a shrinking strip at the left edge. The new content slides in from the right with the accent pieces travelling farther than the word.
 4. The underline glides to the active tab.
-5. Autoplay cycles Sauce 1, Sauce 2, Sauce 3, Sauce 4 and back to Sauce 1 every 2.6 s and pauses for 6 s after any click, key or swipe.
+5. Autoplay cycles Product 1, Product 2, Product 3, Product 4 and back to Product 1 every 2.6 s and pauses for 6 s after any click, key or swipe.
 6. Swiping works on touch screens, and the arrows and tabs work everywhere.
-7. The phone layout at 390 x 844 and 360 x 640 shows the nav on two rows, the bottle and word centred, and SHOP NOW with both arrows at the bottom, with no sideways scroll.
+7. The phone layout at 390 x 844 and 360 x 640 shows the nav on two rows, the product and word centred, and SHOP NOW with both arrows at the bottom, with no sideways scroll.
 8. All images load from local ./assets WebP files, and the fonts load from local ./fonts WOFF2 files.
 9. No third-party, stock or hotlinked assets appear anywhere; every asset is generated or supplied for this project and served locally.
 
@@ -289,9 +289,9 @@ With prefers-reduced-motion: reduce, the ingredient pieces stop bobbing and hold
 2. The measured crop table written into the code and into the README.
 3. QA screenshots with Playwright (the demolab skill's qa_capture script or plain Playwright) at 1440 x 900, 390 x 844 and 360 x 640, saved in ./qa, plus the crop box previews. Review them and fix overlaps or layout problems, then commit the fixes.
 4. A short README.md: what was built, sheets generated, number of API calls, actual image cost, the measured boxes, contrast results, every placeholder still unfilled, and anything [OWNER] needs to decide.
-5. After QA and the README are committed, ask [OWNER] for his go, then do the private GitHub repo step from section 0.
+5. After QA and the README are committed, ask [OWNER] for their go, then do the private GitHub repo step from section 0.
 
-Start by running git init and writing .gitignore, read the nano-banana-parallax skill and its layer_pipeline.mjs, check ./brand for the logo and bottle photos, then show [OWNER] the sheet plan and cost estimate and wait for his go before generating anything.
+Start by running git init and writing .gitignore, read the nano-banana-parallax skill and its layer_pipeline.mjs, check ./brand for the logo and product photos, then show [OWNER] the sheet plan and cost estimate and wait for their go before generating anything.
 
 
 Optional: if you run this in Google Antigravity instead of Claude Code, the same prompt works. Antigravity can use its built-in Nano Banana image generation for the sheets, with no .env key needed, and demolab can be installed there with `agy plugin install https://github.com/google-gemini/demolab`. The budget, approval gate, measuring, local only and GitHub rules stay the same.

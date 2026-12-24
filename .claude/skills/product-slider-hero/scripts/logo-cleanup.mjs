@@ -1,6 +1,6 @@
 // Usage: node scripts/logo-cleanup.mjs [brand/logo.png] [assets/logo.png]
 // Remove only the flat light background of brand/logo.png: the outer field plus enclosed
-// counters/knockouts (letter holes, lotus gaps). The mark itself has no white of its own.
+// counters/knockouts (letter holes, gaps inside the mark). The mark itself has no white of its own.
 // The mark's own pixels are never recolored: interior pixels keep their exact RGB;
 // only the anti-aliased rim against the removed background is un-mixed from white.
 import sharp from 'sharp';
@@ -46,7 +46,7 @@ for (let p = 0; p < N; p++) {
   let r = data[p*3], g = data[p*3+1], b = data[p*3+2], a = 255;
   if (bg[p]) { a = 0; r = g = b = 0; }
   else if (dist[p] <= 2) {
-    // un-mix from white using the darkest channel (mark colours have G/B near 20-60)
+    // un-mix from white using the darkest channel (a dark mark's darkest channel is near 20-60)
     const m = Math.min(r, g, b);
     const ink = Number(process.argv[4] || 24); // darkest channel of the mark's darkest colour (24 for deep reds)
     const alpha = Math.max(0, Math.min(1, (255 - m) / (255 - ink)));
