@@ -1,7 +1,7 @@
 // Usage: node scripts/logo-white-cleanup.mjs [brand/logo-white.png] [assets/logo-white.png] [accentR,G,B]
 // Clean brand/logo-white.png without changing shapes or the mark's colours:
-// 1) drop stray specks, 2) snap fringe pixels (pink / dark-red leftovers) to the nearest solid
-//    colour of their own shape (white letters stay pure white, lotus/tagline stay their own red),
+// 1) drop stray specks, 2) snap fringe pixels (off-colour anti-aliasing leftovers) to the nearest solid
+//    colour of their own shape (white parts stay pure white, accent parts stay their own accent colour),
 // 3) anti-alias the hard binary edge with a sub-pixel alpha blur centred on the original outline.
 import sharp from 'sharp';
 const src = process.argv[2] || 'brand/logo-white.png', out = process.argv[3] || 'assets/logo-white.png';
@@ -17,17 +17,17 @@ for (let p = 0; p < N; p++) {
   for (let k = 0; k < comp.length; k++) for (const t of nb(comp[k])) if (t >= 0 && !seen[t] && px[t*4+3] >= 128) { seen[t] = 1; comp.push(t); }
   if (comp.length < 40) for (const q of comp) px[q*4+3] = 0;
 }
-// 2) classify: 1 = white core, 2 = chili core, 3 = fringe
-const CHILI = (process.argv[4] || '235,28,58').split(',').map(Number); // the logo's accent colour as r,g,b
+// 2) classify: 1 = white core, 2 = accent core, 3 = fringe
+const ACCENT = (process.argv[4] || '235,28,58').split(',').map(Number); // the logo's accent colour as r,g,b
 const cls = new Uint8Array(N);
 for (let p = 0; p < N; p++) {
   if (px[p*4+3] < 128) continue;
   const r = px[p*4], g = px[p*4+1], b = px[p*4+2];
   if (Math.min(r, g, b) >= 236) cls[p] = 1;
-  else if (Math.hypot(r - CHILI[0], g - CHILI[1], b - CHILI[2]) < 45) cls[p] = 2;
+  else if (Math.hypot(r - ACCENT[0], g - ACCENT[1], b - ACCENT[2]) < 45) cls[p] = 2;
   else cls[p] = 3;
 }
-// isolated white clusters (leftover lotus outline pixels) are fringe, not letters
+// isolated white clusters (leftover outline pixels around accent shapes) are fringe, not letters
 const seenW = new Uint8Array(N);
 for (let p = 0; p < N; p++) {
   if (cls[p] !== 1 || seenW[p]) continue;

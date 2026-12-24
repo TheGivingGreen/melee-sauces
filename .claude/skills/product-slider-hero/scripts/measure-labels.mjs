@@ -1,5 +1,5 @@
-// Find the cream label inside each bottle box: largest connected region of light, low-saturation,
-// warm pixels. Writes assets/labels.json as [x, y, w, h] in sheet px.
+// Optional: find a plain light label area inside each product box: the largest connected region of light,
+// low-saturation, warm pixels. Only needed for LABEL_ART. Writes assets/labels.json as [x, y, w, h] in sheet px.
 import sharp from 'sharp';
 import fs from 'node:fs';
 const boxes = JSON.parse(fs.readFileSync('assets/boxes.json', 'utf8'));

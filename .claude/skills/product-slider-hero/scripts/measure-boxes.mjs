@@ -9,7 +9,7 @@ fs.mkdirSync('qa', { recursive: true });
 for (const n of SHEETS) {
   const { data } = await sharp(`assets/sheet-${n}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   // Connected components over the whole sheet; each component joins the quadrant holding its
-  // centre, so an item that slightly crosses a centre line (sheet 3's bottle base) stays whole.
+  // centre, so an item that slightly crosses a centre line (a tall product's base, say) stays whole.
   const on = new Uint8Array(S * S);
   for (let p = 0; p < S * S; p++) on[p] = data[p * 4 + 3] > TH ? 1 : 0;
   const seen = new Uint8Array(S * S);

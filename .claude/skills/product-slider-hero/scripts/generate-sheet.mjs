@@ -1,5 +1,5 @@
 // One capped Gemini image call per run (no automatic retries).
-// Usage: node scripts/generate-sheet.mjs <n> [--ref brand/bottle-ref.png]... [--config sheets.config.json]
+// Usage: node scripts/generate-sheet.mjs <n> [--ref brand/product-ref.png]... [--config sheets.config.json]
 // Reads GEMINI_API_KEY from process.env and never prints it. Every call (even a failed one) is
 // tallied in work/calls.json against the caps in the config, so retries can never loop.
 import { GoogleGenAI } from '@google/genai';
@@ -25,10 +25,10 @@ const used = tally.perSheet[n] || 0;
 if (used >= PER) throw new Error(`sheet ${n} already used ${PER} attempts`);
 if (tally.total >= TOTAL) throw new Error(`${TOTAL}-call cap reached`);
 
-const product = s.product || cfg.product; // e.g. "a flat glass flask with a black cap and a plain cream label with no text"
+const product = s.product || cfg.product; // what the hero product looks like, from the fill-in block
 const prompt = [
   'Product photography style cutout sheet, square image laid out as an invisible 2 x 2 grid of four equal cells.',
-  `Top-left cell: ${product}${s.fill ? `, filled with ${s.fill}` : ''}, standing upright and front facing, the whole product including the cap visible.`,
+  `Top-left cell: ${product}${s.variant ? `, ${s.variant}` : ''}, ${cfg.pose || 'standing upright and front facing'}, the whole product visible.`,
   `Top-right cell: ${s.items[0]}. Bottom-left cell: ${s.items[1]}. Bottom-right cell: ${s.items[2]}.`,
   'Each cell holds exactly one item (a single piece or a small natural cluster) as a separate floating piece, centred in its cell with generous empty space around it; nothing crosses the centre lines and nothing touches the image edges.',
   `Background: one perfectly flat, uniform, pure blue ${KEY_HEX} chroma key colour everywhere, with no gradient, no texture, no shadows, no reflections and no grid lines.`,
